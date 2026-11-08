@@ -1,0 +1,175 @@
+/* Reset cơ bản */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Khung Header chính */
+.ske-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #eaeaea;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+.header-box {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Cụm bên trái: Gồm Logo và Menu điều hướng */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 40px; /* Khoảng cách giữa chữ IELTS và mục "Bài thi IELTS" */
+}
+
+/* Cụm Logo */
+.logo {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: -200px;
+}
+
+.logo-img {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.logo-ielts {
+  font-size: 26px;
+  font-weight: 900;
+  color: #e31837;
+  line-height: 1;
+}
+
+/* Thanh điều hướng (Main Nav) */
+.nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 28px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #333333;
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-link i {
+  font-size: 11px;
+  color: #555;
+  transition: transform 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:hover i {
+  color: #e31837;
+}
+
+/* Cụm chức năng bên phải */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Chọn ngôn ngữ */
+.lang-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: #333;
+  cursor: pointer;
+}
+
+.lang-selector .lang-icon {
+  font-size: 18px;
+  color: #555;
+}
+
+.lang-selector .arrow-icon {
+  font-size: 11px;
+}
+
+/* Icon tài khoản + Sign In */
+.user-profile {
+  color: #333;
+  font-size: 15px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.user-profile i {
+  font-size: 20px;
+}
+
+.user-profile:hover {
+  color: #e31837;
+}
+
+/* Nút Đăng ký thi ngay */
+.btn-register {
+  background-color: #e31837;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 50px;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-register:hover {
+  background-color: #c4122d;
+}
+
+/* Nút Menu Hamburger (Ẩn trên máy tính, chỉ hiện trên Tablet/Mobile) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #333;
+  cursor: pointer;
+  align-items: center;
+  padding: 4px;
+}
+
+/* Giao diện thu gọn khi màn hình nhỏ hơn 1024px */
+@media (max-width: 1024px) {
+  .main-nav {
+    display: none; /* Ẩn thanh điều hướng ngang */
+  }
+  .user-profile span {
+    display: none; /* Ẩn chữ Sign In, chỉ giữ icon */
+  }
+  .menu-toggle {
+    display: flex; /* Hiện nút 3 gạch */
+  }
+}
