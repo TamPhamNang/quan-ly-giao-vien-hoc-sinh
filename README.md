@@ -1,0 +1,3 @@
+ĐỪNG CÓ ĐỨA NÀO COMMIT VÀO MAIN
+- TẠO BRANCH RỒI COMMIT VÀO ĐẤY
+- KHÔNG BIẾT THÌ HỎI
