@@ -1,71 +1,87 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SongKa edu</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập Hệ Thống - Song Ka Edu</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="ske-header">
-    <div class="header-box">
-      
-      <!-- Cụm bên trái: Logo + Menu điều hướng -->
-      <div class="header-left">
-        <a href="#" class="logo">
-          <img src="assets/images/SKE-LOGO.png" alt="SongKa edu Logo" class="logo-img">
-          <span class="logo-ielts">IELTS</span>
-        </a>
 
-        <!-- Thanh điều hướng chính -->
-        <nav class="main-nav">
-          <ul class="nav-list">
-            <li class="nav-item">
-              <a href="#" class="nav-link">Bài thi IELTS <i class="fa-solid fa-chevron-down"></i></a>
-            </li>
-            <li class="nav-item">
-              <a href="#" class="nav-link">Chuẩn bị <i class="fa-solid fa-chevron-down"></i></a>
-            </li>
-            <li class="nav-item">
-              <a href="#" class="nav-link">Kết quả <i class="fa-solid fa-chevron-down"></i></a>
-            </li>
-            <li class="nav-item">
-              <a href="#" class="nav-link">Cộng đồng IELTS <i class="fa-solid fa-chevron-down"></i></a>
-            </li>
-            <li class="nav-item">
-              <a href="#" class="nav-link">Về IELTS <i class="fa-solid fa-chevron-down"></i></a>
-            </li>
-          </ul>
-        </nav>
-      </div>
+    <!-- Phần Header: Logo và Tên Trung Tâm -->
+    <header class="header-brand">
+        <img src="assets\images\SKE-LOGO.png" alt="Song Ka Edu Logo">
+        <div class="brand-text">
+            <h1 class="brand-title">SONG KA <span>EDU</span></h1>
+            <p class="brand-subtitle">TRUNG TÂM NGOẠI NGỮ SONG KA EDU</p>
+        </div>
+    </header>
 
-      <!-- Cụm bên phải: Ngôn ngữ + Sign In + Nút Đăng ký -->
-      <div class="header-actions">
-        <!-- Chọn ngôn ngữ -->
-        <div class="lang-selector">
-          <i class="fa-solid fa-language lang-icon"></i>
-          <span>VI</span>
-          <i class="fa-solid fa-chevron-down arrow-icon"></i>
+    <!-- Khung Đăng Nhập -->
+    <main class="login-card">
+        <div class="user-avatar">
+            <i class="fa-regular fa-user"></i>
         </div>
 
-        <!-- Tài khoản (Sign In) -->
-        <a href="#" class="user-profile">
-          <i class="fa-regular fa-circle-user"></i>
-          <span>Sign In</span>
-        </a>
+        <h2 class="login-title">ĐĂNG NHẬP HỆ THỐNG</h2>
 
-        <!-- Nút Đăng ký thi ngay -->
-        <a href="#" class="btn-register">Đăng ký thi ngay</a>
+        <form action="#" method="POST">
+            <!-- Chọn vai trò bằng Radio-->
+            <div class="role-section">
+                <span class="role-label">Đăng nhập với vai trò:</span>
+                <div class="role-list">
+                    <label class="role-option">
+                        <input type="radio" name="role" value="admin" checked>
+                        <span class="role-badge">Quản trị viên</span>
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="staff">
+                        <span class="role-badge">Giáo vụ</span>
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="teacher">
+                        <span class="role-badge">Giáo viên</span>
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="student">
+                        <span class="role-badge">Học sinh</span>
+                    </label>
+                </div>
+            </div>
 
-        <!-- Nút Menu Hamburger (chỉ hiện trên màn hình nhỏ/điện thoại) -->
-        <button class="menu-toggle" aria-label="Menu">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
-    </div>
-  </header> 
-  <main>
+            <!-- Ô nhập Tên đăng nhập -->
+            <div class="input-group">
+                <i class="fa-regular fa-user input-icon-left"></i>
+                <input type="text" placeholder="Tên đăng nhập" required>
+            </div>
 
-  </main>
+            <!-- Ô nhập Mật khẩu -->
+            <div class="input-group">
+                <i class="fa-solid fa-lock input-icon-left"></i>
+                <input type="password" placeholder="Mật khẩu" required>
+                <i class="fa-regular fa-eye-slash input-icon-right"></i>
+            </div>
+
+            <!-- Ghi nhớ & Quên mật khẩu -->
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" name="remember">
+                    <span>Ghi nhớ đăng nhập</span>
+                </label>
+                <a href="#" class="forgot-password">Quên mật khẩu?</a>
+            </div>
+
+            <!-- Nút Đăng nhập -->
+            <button type="submit" class="btn-submit">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                <span>Đăng nhập</span>
+            </button>
+        </form>
+
+        <footer class="card-footer">
+            <p>Song Ka Edu © 2026</p>
+        </footer>
+    </main>
+
 </body>
 </html>

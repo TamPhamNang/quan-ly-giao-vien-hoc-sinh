@@ -1,175 +1,273 @@
-/* Reset cơ bản */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
 }
 
-/* Khung Header chính */
-.ske-header {
-  background-color: #ffffff;
-  border-bottom: 1px solid #eaeaea;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  width: 100%;
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: url('assets/images/bg-main.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 20px;
 }
 
-.header-box {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 14px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+/* Header: Logo & Tên Trung Tâm */
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
 }
 
-/* Cụm bên trái: Gồm Logo và Menu điều hướng */
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 40px; /* Khoảng cách giữa chữ IELTS và mục "Bài thi IELTS" */
+.header-brand img {
+    height: 56px;
+    width: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
 }
 
-/* Cụm Logo */
-.logo {
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: -200px;
+.brand-text {
+    display: flex;
+    flex-direction: column;
 }
 
-.logo-img {
-  height: 50px;
-  width: auto;
-  object-fit: contain;
-  display: block;
+.brand-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+    color: #c81e2b;
 }
 
-.logo-ielts {
-  font-size: 26px;
-  font-weight: 900;
-  color: #e31837;
-  line-height: 1;
+.brand-title span {
+    color: #1f2937;
 }
 
-/* Thanh điều hướng (Main Nav) */
-.nav-list {
-  display: flex;
-  align-items: center;
-  list-style: none;
-  gap: 28px;
+.brand-subtitle {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #7f1d1d;
+    letter-spacing: 0.3px;
+    margin-top: 4px;
+    text-transform: uppercase;
 }
 
-.nav-link {
-  text-decoration: none;
-  color: #333333;
-  font-size: 15px;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: color 0.2s ease;
-  white-space: nowrap;
+/* Khung Đăng Nhập */
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 32px 28px 24px;
+    box-shadow: 0 12px 35px rgba(185, 28, 28, 0.08);
+    text-align: center;
 }
 
-.nav-link i {
-  font-size: 11px;
-  color: #555;
-  transition: transform 0.2s ease;
+/* Icon User tròn màu đỏ */
+.user-avatar {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #d92632, #991b1b);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 16px;
+    color: #ffffff;
+    font-size: 26px;
+    box-shadow: 0 6px 16px rgba(217, 38, 50, 0.25);
 }
 
-.nav-link:hover,
-.nav-link:hover i {
-  color: #e31837;
+/* Tiêu đề chính */
+.login-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
 }
 
-/* Cụm chức năng bên phải */
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 22px;
+/* Phần chọn vai trò (Dùng Radio thuần CSS, không cần JS) */
+.role-section {
+    text-align: left;
+    margin-bottom: 18px;
 }
 
-/* Chọn ngôn ngữ */
-.lang-selector {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 15px;
-  color: #333;
-  cursor: pointer;
+.role-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 10px;
+    display: block;
 }
 
-.lang-selector .lang-icon {
-  font-size: 18px;
-  color: #555;
+.role-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
 }
 
-.lang-selector .arrow-icon {
-  font-size: 11px;
+.role-option {
+    cursor: pointer;
+    display: block;
 }
 
-/* Icon tài khoản + Sign In */
-.user-profile {
-  color: #333;
-  font-size: 15px;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: color 0.2s;
-  white-space: nowrap;
+.role-option input[type="radio"] {
+    display: none;
 }
 
-.user-profile i {
-  font-size: 20px;
+.role-badge {
+    display: block;
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 50px;
+    border: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
-.user-profile:hover {
-  color: #e31837;
+.role-option input[type="radio"]:checked + .role-badge {
+    background: linear-gradient(135deg, #d92632, #b91c1c);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(217, 38, 50, 0.25);
 }
 
-/* Nút Đăng ký thi ngay */
-.btn-register {
-  background-color: #e31837;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 600;
-  padding: 10px 20px;
-  border-radius: 50px;
-  transition: background-color 0.2s ease;
-  white-space: nowrap;
+/* Các ô Input */
+.input-group {
+    position: relative;
+    margin-bottom: 14px;
 }
 
-.btn-register:hover {
-  background-color: #c4122d;
+.input-group input {
+    width: 100%;
+    padding: 12px 38px 12px 40px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background-color: #ffffff;
+    font-size: 13.5px;
+    color: #1f2937;
+    outline: none;
 }
 
-/* Nút Menu Hamburger (Ẩn trên máy tính, chỉ hiện trên Tablet/Mobile) */
-.menu-toggle {
-  display: none;
-  background: none;
-  border: none;
-  font-size: 22px;
-  color: #333;
-  cursor: pointer;
-  align-items: center;
-  padding: 4px;
+.input-group input::placeholder {
+    color: #9ca3af;
 }
 
-/* Giao diện thu gọn khi màn hình nhỏ hơn 1024px */
-@media (max-width: 1024px) {
-  .main-nav {
-    display: none; /* Ẩn thanh điều hướng ngang */
-  }
-  .user-profile span {
-    display: none; /* Ẩn chữ Sign In, chỉ giữ icon */
-  }
-  .menu-toggle {
-    display: flex; /* Hiện nút 3 gạch */
-  }
+.input-group input:focus {
+    border-color: #d92632;
+}
+
+.input-icon-left {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.input-icon-right {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b7280;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Ghi nhớ đăng nhập & Quên mật khẩu */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 0 20px;
+    font-size: 12.5px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #374151;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #d92632;
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: #374151;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-password:hover {
+    color: #d92632;
+    text-decoration: underline;
+}
+
+/* Nút Đăng nhập */
+.btn-submit {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(90deg, #991b1b, #e11d48);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 16px rgba(217, 38, 50, 0.25);
+}
+
+.btn-submit:hover {
+    background: linear-gradient(90deg, #7f1d1d, #be123c);
+}
+
+/* Footer bản quyền */
+.card-footer {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    font-size: 12px;
+    color: #4b5563;
+    font-weight: 500;
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 480px) {
+    .role-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .brand-title {
+        font-size: 22px;
+    }
+    .header-brand img {
+        height: 46px;
+    }
 }
