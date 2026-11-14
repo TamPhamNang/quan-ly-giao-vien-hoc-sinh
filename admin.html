@@ -3,1240 +3,702 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản Trị Hệ Thống - Song Ka Edu</title>
+    <title>Bảng Điều Khiển Quản Trị Viên - Song Ka Edu</title>
     <!-- Google Fonts Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- FontAwesome 6 Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Admin Stylesheet -->
+    <!-- Admin Stylesheet đồng bộ giao diện đăng nhập -->
     <link rel="stylesheet" href="admin-style.css">
 </head>
 <body>
 
-    <div class="admin-layout">
-        <!-- ==================== SIDEBAR ==================== -->
-        <aside class="sidebar">
-            <!-- Sidebar Header / Brand -->
-            <div class="sidebar-brand">
-                <img src="assets/images/SKE-LOGO.png" alt="Song Ka Edu Logo" class="brand-logo">
-                <div class="brand-info">
-                    <span class="brand-name">SONG KA <span class="highlight">EDU</span></span>
-                    <span class="brand-sub">PORTAL QUẢN TRỊ VIÊN</span>
-                </div>
+    <!-- ==================== HEADER BRAND ==================== -->
+    <header class="admin-header-brand">
+        <div class="brand-left">
+            <img src="assets/images/SKE-LOGO.png" alt="Song Ka Edu Logo">
+            <div class="brand-text">
+                <h1 class="brand-title">SONG KA <span>EDU</span></h1>
+                <p class="brand-subtitle">TRUNG TÂM NGOẠI NGỮ SONG KA EDU - CỔNG QUẢN TRỊ VIÊN</p>
+            </div>
+        </div>
+        <div class="admin-top-user">
+            <div class="admin-badge-pill">
+                <span class="icon-user"><i class="fa-solid fa-user-shield"></i></span>
+                <span>Quản trị viên: <strong>Admin Kỹ thuật</strong></span>
+            </div>
+            <a href="index.html" class="btn-back-login" title="Đăng xuất về trang đăng nhập">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Đăng xuất</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN ADMIN CONTAINER ==================== -->
+    <main class="admin-card-container">
+
+        <!-- Thông báo quy chuẩn an toàn vận hành quản trị viên -->
+        <div class="notice-card">
+            <strong><i class="fa-solid fa-shield-halved"></i> QUY ĐỊNH VẬN HÀNH DÀNH CHO QUẢN TRỊ VIÊN:</strong>
+            <ul>
+                <li><strong>Gắn hồ sơ nghiệp vụ:</strong> Tài khoản bắt buộc phải gắn đúng hồ sơ nghiệp vụ khi vai trò yêu cầu (Giáo viên, Học sinh, Giáo vụ).</li>
+                <li><strong>Khóa tài khoản:</strong> Khóa tài khoản chỉ ngăn quyền truy cập đăng nhập, <u>tuyệt đối không xóa hồ sơ hoặc dữ liệu lịch sử</u> của người sử dụng.</li>
+                <li><strong>Kiểm tra lại quyền:</strong> Khi khóa tài khoản hoặc thay đổi quyền, hệ thống thu hồi phiên và bắt buộc kiểm tra lại quyền trước yêu cầu tiếp theo.</li>
+                <li><strong>Ranh giới đặc quyền:</strong> Quyền quản trị kỹ thuật <u>không mặc nhiên cho phép</u> sửa điểm, điểm danh hay đăng ký lớp.</li>
+            </ul>
+        </div>
+
+        <!-- ==================== HỆ THỐNG TAB THUẦN CSS (THEO 8 USE CASES) ==================== -->
+        <!-- Radio điều khiển chuyển Tab (Không cần JS) -->
+        <input type="radio" name="admin_tabs" id="tab_accounts" class="tab-radio" checked>
+        <input type="radio" name="admin_tabs" id="tab_roles" class="tab-radio">
+        <input type="radio" name="admin_tabs" id="tab_logs" class="tab-radio">
+        <input type="radio" name="admin_tabs" id="tab_backup" class="tab-radio">
+
+        <!-- Thanh bấm chuyển Tab -->
+        <div class="tabs-navigation">
+            <label class="tab-label" for="tab_accounts">
+                <i class="fa-solid fa-users-gear"></i>
+                <span>1. Tạo, Khóa & Mở khóa tài khoản</span>
+            </label>
+            <label class="tab-label" for="tab_roles">
+                <i class="fa-solid fa-user-shield"></i>
+                <span>2. Gán vai trò & Thay đổi quyền</span>
+            </label>
+            <label class="tab-label" for="tab_logs">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>3. Kiểm tra nhật ký</span>
+            </label>
+            <label class="tab-label" for="tab_backup">
+                <i class="fa-solid fa-database"></i>
+                <span>4. Sao lưu & Phục hồi</span>
+            </label>
+        </div>
+
+        <!-- ====================================================================
+             TAB 1: TẠO TÀI KHOẢN - KHÓA TÀI KHOẢN - MỞ KHÓA TÀI KHOẢN
+             (Gồm 3 Use Cases theo sơ đồ: Tạo tài khoản, Khóa tài khoản, Mở khóa)
+             ==================================================================== -->
+        <section class="tab-content-panel" id="panel_accounts">
+            <div class="section-head">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-user-gear"></i> Quản Lý Tài Khoản Người Dùng
+                </h2>
+                <span class="usecase-tag">Use Cases: Tạo tài khoản | Khóa tài khoản | Mở khóa</span>
             </div>
 
-            <!-- Current Role & Profile Badge -->
-            <div class="admin-profile-card">
-                <div class="avatar-circle">
-                    <i class="fa-solid fa-user-shield"></i>
-                </div>
-                <div class="profile-details">
-                    <h4 class="profile-name">Nguyễn Văn Quản Trị</h4>
-                    <span class="profile-role"><i class="fa-solid fa-shield-halved"></i> Quản trị viên Kỹ thuật</span>
-                    <span class="profile-meta">Mã NV: IT-ADMIN-01</span>
-                </div>
-            </div>
+            <div class="grid-2-cols">
+                <!-- Cột trái: Form Tạo Tài Khoản Mới (Use Case: Tạo tài khoản) -->
+                <div class="panel-card">
+                    <h3 class="panel-card-title">
+                        <i class="fa-solid fa-user-plus"></i> Tạo Tài Khoản Mới
+                    </h3>
 
-            <!-- Sidebar Navigation -->
-            <nav class="sidebar-nav">
-                <div class="nav-section-label">ĐIỀU HÀNH & BẢO MẬT</div>
-                <a href="#overview" class="nav-item active" data-tab="overview">
-                    <i class="fa-solid fa-chart-pie"></i>
-                    <span>Tổng quan hệ thống</span>
-                </a>
-                <a href="#accounts" class="nav-item" data-tab="accounts">
-                    <i class="fa-solid fa-users-gear"></i>
-                    <span>Quản lý tài khoản</span>
-                    <span class="badge-count" id="total-accounts-badge">12</span>
-                </a>
-                <a href="#profiles" class="nav-item" data-tab="profiles">
-                    <i class="fa-solid fa-id-card-clip"></i>
-                    <span>Hồ sơ nghiệp vụ gắn kèm</span>
-                </a>
-                <a href="#rbac" class="nav-item" data-tab="rbac">
-                    <i class="fa-solid fa-diagram-project"></i>
-                    <span>Ma trận phân quyền (RBAC)</span>
-                </a>
-
-                <div class="nav-section-label">VẬN HÀNH & AN TOÀN DỮ LIỆU</div>
-                <a href="#audit-logs" class="nav-item" data-tab="audit-logs">
-                    <i class="fa-solid fa-clipboard-list"></i>
-                    <span>Nhật ký hệ thống (Audit Logs)</span>
-                </a>
-                <a href="#backup" class="nav-item" data-tab="backup">
-                    <i class="fa-solid fa-database"></i>
-                    <span>Sao lưu & Phục hồi</span>
-                </a>
-                <a href="#policies" class="nav-item" data-tab="policies">
-                    <i class="fa-solid fa-scale-balanced"></i>
-                    <span>Chính sách & Ranh giới quyền</span>
-                </a>
-            </nav>
-
-            <!-- Sidebar Footer: Quay lại Login -->
-            <div class="sidebar-footer">
-                <a href="index.html" class="btn-logout" title="Đăng xuất khỏi phiên quản trị">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span>Đăng xuất</span>
-                </a>
-                <div class="system-status-indicator">
-                    <span class="dot-online"></span>
-                    <span>Hệ thống: Bình thường (v2.6)</span>
-                </div>
-            </div>
-        </aside>
-
-        <!-- ==================== MAIN CONTENT AREA ==================== -->
-        <main class="main-content">
-            <!-- Top Navigation Bar -->
-            <header class="topbar">
-                <div class="topbar-left">
-                    <button class="mobile-toggle-btn" id="mobileSidebarToggle" aria-label="Menu">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                    <div class="breadcrumbs">
-                        <span class="crumb-root"><i class="fa-solid fa-school"></i> Song Ka Edu</span>
-                        <span class="crumb-separator">/</span>
-                        <span class="crumb-current" id="currentBreadcrumbTitle">Tổng quan hệ thống</span>
-                    </div>
-                </div>
-
-                <div class="topbar-right">
-                    <!-- Warning Banner Badge for Least Privilege -->
-                    <div class="least-privilege-pill" title="Theo quy định vận hành: Quản trị viên kỹ thuật không có quyền sửa điểm, điểm danh hay đăng ký lớp">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                        <span>Ranh giới: Kỹ thuật & Hạ tầng (Không can thiệp Sư phạm)</span>
-                    </div>
-
-                    <div class="topbar-actions">
-                        <!-- Quick backup button -->
-                        <button class="btn-quick-action" id="btnQuickBackup" title="Tạo bản sao lưu nhanh">
-                            <i class="fa-solid fa-cloud-arrow-up"></i>
-                            <span>Sao lưu nhanh</span>
-                        </button>
-
-                        <!-- Notification bell -->
-                        <div class="dropdown-wrapper">
-                            <button class="btn-icon" id="notificationBtn" title="Thông báo hệ thống">
-                                <i class="fa-regular fa-bell"></i>
-                                <span class="notification-dot"></span>
-                            </button>
-                        </div>
-
-                        <!-- Current User Dropdown -->
-                        <div class="user-chip">
-                            <span class="user-chip-role">Admin</span>
-                            <span class="user-chip-name">it.admin</span>
-                        </div>
-                    </div>
-                </div>
-            </header>
-
-            <!-- Mandatory Operational Principle Notice Banner -->
-            <div class="operational-notice-banner">
-                <div class="banner-icon">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <div class="banner-content">
-                    <strong>QUY CHUẨN AN TOÀN VẬN HÀNH QUẢN TRỊ VIÊN:</strong>
-                    Tài khoản bắt buộc phải gắn đúng hồ sơ nghiệp vụ khi vai trò yêu cầu. 
-                    Khi khóa tài khoản hoặc thay đổi quyền, hệ thống tự động thu hồi phiên và yêu cầu kiểm tra lại quyền trước yêu cầu tiếp theo. 
-                    Khóa tài khoản <u>chỉ ngăn quyền đăng nhập</u>, tuyệt đối không xóa hồ sơ hoặc lịch sử dữ liệu của người dùng. 
-                    Quyền quản trị kỹ thuật <u>không mặc nhiên cho phép</u> sửa điểm, điểm danh hay đăng ký lớp.
-                </div>
-            </div>
-
-            <div class="content-body">
-                <!-- ==================== TAB 1: TỔNG QUAN HỆ THỐNG ==================== -->
-                <section id="tab-overview" class="tab-pane active">
-                    <div class="section-header">
-                        <div>
-                            <h2 class="section-title">Bảng Điều Khiển Quản Trị Hệ Thống</h2>
-                            <p class="section-desc">Giám sát tổng thể người dùng, trạng thái phân quyền, tính toàn vẹn hồ sơ và an ninh dữ liệu trung tâm Song Ka Edu</p>
-                        </div>
-                        <div class="header-actions">
-                            <button class="btn btn-outline" onclick="triggerReverifyAll()">
-                                <i class="fa-solid fa-arrows-rotate"></i>
-                                <span>Quét & Kiểm tra quyền hệ thống</span>
-                            </button>
-                            <button class="btn btn-primary" onclick="openCreateAccountModal()">
-                                <i class="fa-solid fa-user-plus"></i>
-                                <span>Tạo tài khoản mới</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Metrics Grid -->
-                    <div class="metrics-grid">
-                        <div class="metric-card">
-                            <div class="metric-icon bg-blue">
-                                <i class="fa-solid fa-users"></i>
-                            </div>
-                            <div class="metric-info">
-                                <span class="metric-label">Tổng tài khoản hệ thống</span>
-                                <span class="metric-value" id="stat-total-accounts">12</span>
-                                <span class="metric-sub text-success"><i class="fa-solid fa-check"></i> 100% đã gắn đúng hồ sơ</span>
+                    <form action="#" method="POST">
+                        <div class="form-field">
+                            <label class="form-label">Tên đăng nhập <span class="required">*</span></label>
+                            <div class="input-box">
+                                <i class="fa-regular fa-user field-icon"></i>
+                                <input type="text" placeholder="vd: gv.huonglan, hs.minhtri" required>
                             </div>
                         </div>
 
-                        <div class="metric-card">
-                            <div class="metric-icon bg-green">
-                                <i class="fa-solid fa-user-check"></i>
-                            </div>
-                            <div class="metric-info">
-                                <span class="metric-label">Đang hoạt động bình thường</span>
-                                <span class="metric-value" id="stat-active-accounts">10</span>
-                                <span class="metric-sub text-muted">Phiên làm việc hợp lệ</span>
+                        <div class="form-field">
+                            <label class="form-label">Họ và tên người dùng <span class="required">*</span></label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-id-badge field-icon"></i>
+                                <input type="text" placeholder="vd: Nguyễn Hương Lan" required>
                             </div>
                         </div>
 
-                        <div class="metric-card">
-                            <div class="metric-icon bg-amber">
-                                <i class="fa-solid fa-user-lock"></i>
+                        <div class="form-field">
+                            <label class="form-label">Mật khẩu khởi tạo <span class="required">*</span></label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-lock field-icon"></i>
+                                <input type="password" value="SongKaEdu@2026" required>
                             </div>
-                            <div class="metric-info">
-                                <span class="metric-label">Tài khoản đang bị khóa</span>
-                                <span class="metric-value" id="stat-locked-accounts">2</span>
-                                <span class="metric-sub text-amber"><i class="fa-solid fa-lock"></i> Chỉ ngăn truy cập, giữ nguyên hồ sơ</span>
-                            </div>
+                            <p class="field-hint">Mật khẩu tạm thời yêu cầu đổi khi đăng nhập lần đầu.</p>
                         </div>
 
-                        <div class="metric-card">
-                            <div class="metric-icon bg-red">
-                                <i class="fa-solid fa-box-archive"></i>
-                            </div>
-                            <div class="metric-info">
-                                <span class="metric-label">Bản sao lưu gần nhất</span>
-                                <span class="metric-value" style="font-size: 1.15rem;" id="stat-last-backup">Hôm nay, 02:00</span>
-                                <span class="metric-sub text-success"><i class="fa-solid fa-shield-check"></i> Checksum SHA-256 Hợp lệ</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Overview Two-Columns: Quick Summary + Role Matrix Brief -->
-                    <div class="overview-grid">
-                        <!-- Left Column: Phân bố vai trò & Ràng buộc hồ sơ -->
-                        <div class="card">
-                            <div class="card-header">
-                                <h3 class="card-title"><i class="fa-solid fa-sitemap text-red"></i> Phân Bố Vai Trò & Ràng Buộc Hồ Sơ</h3>
-                                <span class="badge badge-neutral">4 Cụm vai trò</span>
-                            </div>
-                            <div class="card-body">
-                                <div class="role-distribution-list">
-                                    <div class="role-stat-item">
-                                        <div class="role-stat-header">
-                                            <span class="role-pill role-admin"><i class="fa-solid fa-shield"></i> Quản trị viên (Admin)</span>
-                                            <span class="role-stat-count">2 tài khoản</span>
-                                        </div>
-                                        <p class="role-stat-note">Gắn kèm: Hồ sơ chuyên viên Kỹ thuật & Hạ tầng mạng Song Ka Edu.</p>
-                                    </div>
-
-                                    <div class="role-stat-item">
-                                        <div class="role-stat-header">
-                                            <span class="role-pill role-staff"><i class="fa-solid fa-clipboard-user"></i> Giáo vụ (Academic Staff)</span>
-                                            <span class="role-stat-count">3 tài khoản</span>
-                                        </div>
-                                        <p class="role-stat-note">Gắn kèm: Hồ sơ nhân sự Đào tạo, Quản lý lớp học & Tiếp nhận học vụ.</p>
-                                    </div>
-
-                                    <div class="role-stat-item">
-                                        <div class="role-stat-header">
-                                            <span class="role-pill role-teacher"><i class="fa-solid fa-chalkboard-user"></i> Giáo viên (Teacher)</span>
-                                            <span class="role-stat-count">4 tài khoản</span>
-                                        </div>
-                                        <p class="role-stat-note">Gắn kèm: Hồ sơ giảng viên (Chứng chỉ TESOL/CELTA, Chuyên ban IELTS/TOEIC).</p>
-                                    </div>
-
-                                    <div class="role-stat-item">
-                                        <div class="role-stat-header">
-                                            <span class="role-pill role-student"><i class="fa-solid fa-graduation-cap"></i> Học sinh (Student)</span>
-                                            <span class="role-stat-count">3 tài khoản (demo)</span>
-                                        </div>
-                                        <p class="role-stat-note">Gắn kèm: Hồ sơ học viên (Mã học sinh, Lớp đang theo học, Lịch sử khóa).</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right Column: Bảng cảnh báo ranh giới đặc quyền kỹ thuật -->
-                        <div class="card">
-                            <div class="card-header">
-                                <h3 class="card-title"><i class="fa-solid fa-ban text-red"></i> Ranh Giới Đặc Quyền (Separation of Duties)</h3>
-                                <span class="badge badge-danger">Tuân thủ nghiêm ngặt</span>
-                            </div>
-                            <div class="card-body">
-                                <div class="policy-alert-box">
-                                    <div class="policy-alert-heading">
-                                        <i class="fa-solid fa-triangle-exclamation"></i>
-                                        <span>Cảnh báo bảo mật quyền hạn</span>
-                                    </div>
-                                    <p class="policy-alert-text">
-                                        Tài khoản <strong>Quản trị viên (Admin)</strong> có quyền kỹ thuật cao nhất trên hệ cơ sở dữ liệu và tài khoản, nhưng theo quy chế tổ chức trung tâm:
-                                    </p>
-                                    <ul class="policy-prohibition-list">
-                                        <li>
-                                            <span class="icon-deny"><i class="fa-solid fa-xmark"></i></span>
-                                            <span><strong>KHÔNG ĐƯỢC</strong> trực tiếp sửa đổi điểm số của học viên (Thẩm quyền duy nhất thuộc về Giáo viên phụ trách & Ban Khảo thí).</span>
-                                        </li>
-                                        <li>
-                                            <span class="icon-deny"><i class="fa-solid fa-xmark"></i></span>
-                                            <span><strong>KHÔNG ĐƯỢC</strong> điểm danh học sinh thay cho giảng viên đứng lớp.</span>
-                                        </li>
-                                        <li>
-                                            <span class="icon-deny"><i class="fa-solid fa-xmark"></i></span>
-                                            <span><strong>KHÔNG ĐƯỢC</strong> tùy tiện xếp lớp hoặc đăng ký lớp học (Nhiệm vụ nghiệp vụ độc quyền của Giáo vụ).</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <div class="quick-check-footer">
-                                    <span>Hệ thống giám sát tự động kích hoạt kiểm tra quyền trước mọi yêu cầu (Pre-request Permission Check).</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Recent Audit Activity snippet -->
-                    <div class="card mt-20">
-                        <div class="card-header">
-                            <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left text-red"></i> Nhật Ký Hoạt Động Gần Đây</h3>
-                            <button class="btn btn-sm btn-outline" onclick="switchTab('audit-logs')">Xem toàn bộ nhật ký &rarr;</button>
-                        </div>
-                        <div class="card-body p-0">
-                            <div class="table-responsive">
-                                <table class="custom-table" id="recent-logs-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Thời gian</th>
-                                            <th>Tác nhân (Actor)</th>
-                                            <th>Hành vi nghiệp vụ</th>
-                                            <th>Đối tượng tài khoản</th>
-                                            <th>Kết quả & Kiểm tra quyền</th>
-                                            <th>Thao tác</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="recent-logs-tbody">
-                                        <!-- Will be rendered by JavaScript -->
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==================== TAB 2: QUẢN LÝ TÀI KHOẢN ==================== -->
-                <section id="tab-accounts" class="tab-pane">
-                    <div class="section-header">
-                        <div>
-                            <h2 class="section-title">Quản Lý Tài Khoản & Phân Vai Trò</h2>
-                            <p class="section-desc">Tạo, khóa/mở khóa tài khoản, gán vai trò theo nhiệm vụ được xác nhận và liên kết hồ sơ nghiệp vụ bắt buộc</p>
-                        </div>
-                        <div class="header-actions">
-                            <button class="btn btn-outline" onclick="triggerReverifyAll()">
-                                <i class="fa-solid fa-shield-virus"></i>
-                                <span>Kiểm tra lại toàn bộ quyền</span>
-                            </button>
-                            <button class="btn btn-primary" onclick="openCreateAccountModal()">
-                                <i class="fa-solid fa-user-plus"></i>
-                                <span>Thêm tài khoản mới</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Filters & Search Toolbar -->
-                    <div class="filter-toolbar card">
-                        <div class="search-box">
-                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                            <input type="text" id="accountSearchInput" placeholder="Tìm theo tên đăng nhập, họ tên, email, mã hồ sơ..." oninput="handleAccountFilter()">
-                        </div>
-
-                        <div class="filter-group">
-                            <label><i class="fa-solid fa-filter"></i> Vai trò:</label>
-                            <select id="roleFilterSelect" onchange="handleAccountFilter()">
-                                <option value="ALL">Tất cả vai trò</option>
-                                <option value="admin">Quản trị viên (Admin)</option>
-                                <option value="staff">Giáo vụ (Staff)</option>
-                                <option value="teacher">Giáo viên (Teacher)</option>
-                                <option value="student">Học sinh (Student)</option>
-                            </select>
-                        </div>
-
-                        <div class="filter-group">
-                            <label><i class="fa-solid fa-toggle-on"></i> Trạng thái:</label>
-                            <select id="statusFilterSelect" onchange="handleAccountFilter()">
-                                <option value="ALL">Tất cả trạng thái</option>
-                                <option value="ACTIVE">Đang hoạt động</option>
-                                <option value="LOCKED">Đã khóa (Bảo lưu dữ liệu)</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Account Table Card -->
-                    <div class="card mt-16">
-                        <div class="card-body p-0">
-                            <div class="table-responsive">
-                                <table class="custom-table" id="accountsTable">
-                                    <thead>
-                                        <tr>
-                                            <th>Mã & Tên đăng nhập</th>
-                                            <th>Họ và tên</th>
-                                            <th>Vai trò (Role)</th>
-                                            <th>Hồ sơ nghiệp vụ gắn kèm</th>
-                                            <th>Trạng thái tài khoản</th>
-                                            <th>Kiểm tra quyền (Re-verify)</th>
-                                            <th>Thao tác</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="accountsTableBody">
-                                        <!-- Rendered by JS -->
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==================== TAB 3: HỒ SƠ NGHIỆP VỤ LIÊN KẾT ==================== -->
-                <section id="tab-profiles" class="tab-pane">
-                    <div class="section-header">
-                        <div>
-                            <h2 class="section-title">Danh Mục Hồ Sơ Nghiệp Vụ</h2>
-                            <p class="section-desc">Quy định cốt lõi: Tài khoản bắt buộc phải gắn đúng hồ sơ nghiệp vụ khi vai trò yêu cầu để bảo đảm tính toàn vẹn dữ liệu sư phạm</p>
-                        </div>
-                        <div class="header-actions">
-                            <span class="badge badge-success"><i class="fa-solid fa-link"></i> Ràng buộc toàn vẹn: BẬT</span>
-                        </div>
-                    </div>
-
-                    <!-- Explanation Card -->
-                    <div class="info-card">
-                        <div class="info-card-icon">
-                            <i class="fa-solid fa-circle-info"></i>
-                        </div>
-                        <div class="info-card-text">
-                            <strong>Nguyên tắc gắn hồ sơ nghiệp vụ:</strong> 
-                            Một tài khoản hệ thống (User Account) chỉ là định danh đăng nhập. Để thực hiện nhiệm vụ, tài khoản phải liên kết chặt chẽ với một hồ sơ thực tế (Hồ sơ Giáo viên có bằng cấp/chuyên môn, Hồ sơ Học sinh có lớp/bảng điểm, Hồ sơ Giáo vụ có bộ phận phụ trách). Khi khóa tài khoản, hồ sơ này vẫn hoàn toàn được bảo lưu trong hệ thống.
-                        </div>
-                    </div>
-
-                    <!-- Profiles Table Card -->
-                    <div class="card mt-16">
-                        <div class="card-header">
-                            <h3 class="card-title"><i class="fa-solid fa-address-book text-red"></i> Danh Sách Hồ Sơ Nghiệp Vụ Trung Tâm Song Ka Edu</h3>
-                            <div class="filter-group">
-                                <select id="profileFilterSelect" onchange="renderProfilesTable()">
-                                    <option value="ALL">Tất cả loại hồ sơ</option>
-                                    <option value="TEACHER">Hồ sơ Giáo viên</option>
-                                    <option value="STUDENT">Hồ sơ Học sinh</option>
-                                    <option value="STAFF">Hồ sơ Giáo vụ</option>
-                                    <option value="ADMIN">Hồ sơ Kỹ thuật IT</option>
+                        <div class="form-field">
+                            <label class="form-label">Gán vai trò <span class="required">*</span></label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-shield field-icon"></i>
+                                <select required>
+                                    <option value="" disabled selected>-- Chọn vai trò theo nhiệm vụ --</option>
+                                    <option value="admin">Quản trị viên (Admin Kỹ thuật)</option>
+                                    <option value="staff">Giáo vụ (Academic Staff)</option>
+                                    <option value="teacher">Giáo viên (Teacher)</option>
+                                    <option value="student">Học sinh (Student)</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="card-body p-0">
-                            <div class="table-responsive">
-                                <table class="custom-table" id="profilesTable">
-                                    <thead>
-                                        <tr>
-                                            <th>Mã hồ sơ</th>
-                                            <th>Họ tên & Thông tin liên hệ</th>
-                                            <th>Loại hồ sơ</th>
-                                            <th>Chi tiết nghiệp vụ (Lớp / Chuyên môn / Khoa)</th>
-                                            <th>Tài khoản liên kết</th>
-                                            <th>Trạng thái hồ sơ</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="profilesTableBody">
-                                        <!-- Rendered by JS -->
-                                    </tbody>
-                                </table>
+
+                        <div class="form-field">
+                            <label class="form-label">Gắn hồ sơ nghiệp vụ bắt buộc <span class="required">*</span></label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-id-card-clip field-icon"></i>
+                                <select required>
+                                    <option value="" disabled selected>-- Chọn hồ sơ thực tế gắn kèm --</option>
+                                    <optgroup label="Hồ sơ Giáo viên (Bằng cấp & Chuyên môn)">
+                                        <option>GV-01: ThS. David Miller (IELTS 8.5, CELTA)</option>
+                                        <option>GV-02: Nguyễn Hương Lan (TOEIC & Giao tiếp, TESOL)</option>
+                                        <option>GV-03: Trần Anh Tuấn (IELTS Writing/Speaking)</option>
+                                    </optgroup>
+                                    <optgroup label="Hồ sơ Học sinh (Mã HS & Lớp)">
+                                        <option>HS-01: Lê Minh Trí (Lớp IELTS Fighter K24)</option>
+                                        <option>HS-02: Phạm Thùy Dương (Lớp Giao tiếp Pro K18)</option>
+                                        <option>HS-03: Đỗ Mai Khanh (Lớp IELTS Master 7.5+)</option>
+                                    </optgroup>
+                                    <optgroup label="Hồ sơ Giáo vụ (Phòng ban đào tạo)">
+                                        <option>NV-01: Trần Thanh Tâm (Phòng Quản lý Lớp học)</option>
+                                        <option>NV-02: Nguyễn Đức Hùng (Phòng Khảo thí & Điểm)</option>
+                                    </optgroup>
+                                </select>
                             </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==================== TAB 4: MA TRẬN PHÂN QUYỀN (RBAC) ==================== -->
-                <section id="tab-rbac" class="tab-pane">
-                    <div class="section-header">
-                        <div>
-                            <h2 class="section-title">Ma Trận Phân Quyền (RBAC Matrix) & Ranh Giới Đặc Quyền</h2>
-                            <p class="section-desc">Minh bạch ranh giới phân công nhiệm vụ: Quản trị kỹ thuật không có quyền can thiệp vào các hoạt động sư phạm & học vụ</p>
-                        </div>
-                        <div class="header-actions">
-                            <button class="btn btn-outline" onclick="window.print()">
-                                <i class="fa-solid fa-print"></i>
-                                <span>In quy chuẩn phân quyền</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Highlight callout -->
-                    <div class="rbac-callout">
-                        <div class="callout-header">
-                            <i class="fa-solid fa-shield-halved"></i>
-                            <span>NGUYÊN TẮC QUYỀN TỐI THIỂU (LEAST PRIVILEGE) & PHÂN TÁCH TRÁCH NHIỆM (SEPARATION OF DUTIES)</span>
-                        </div>
-                        <p>
-                            Hệ thống Song Ka Edu áp dụng mô hình phân tách độc lập giữa <strong>Quản trị Kỹ thuật Hạ tầng</strong> và <strong>Nghiệp vụ Giáo dục Sư phạm</strong>. 
-                            Admin có trách nhiệm bảo đảm tính sẵn sàng, an toàn dữ liệu, phòng chống tấn công, nhưng <strong>bị hạn chế quyền lực</strong> trong việc sửa điểm, sửa điểm danh hay đăng ký lớp nhằm tránh tiêu cực và sai lệch học vụ.
-                        </p>
-                    </div>
-
-                    <!-- RBAC Table Card -->
-                    <div class="card mt-16">
-                        <div class="card-header">
-                            <h3 class="card-title"><i class="fa-solid fa-table-list text-red"></i> Bảng Phân Định Thẩm Quyền Theo 4 Vai Trò</h3>
-                        </div>
-                        <div class="card-body p-0">
-                            <div class="table-responsive">
-                                <table class="custom-table rbac-matrix-table">
-                                    <thead>
-                                        <tr>
-                                            <th style="width: 28%;">Chức năng / Nghiệp vụ</th>
-                                            <th style="width: 18%;" class="text-center">Quản Trị Viên (Admin)</th>
-                                            <th style="width: 18%;" class="text-center">Giáo Vụ (Staff)</th>
-                                            <th style="width: 18%;" class="text-center">Giáo Viên (Teacher)</th>
-                                            <th style="width: 18%;" class="text-center">Học Sinh (Student)</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <!-- Group 1: Hạ tầng & Tài khoản -->
-                                        <tr class="row-group-title">
-                                            <td colspan="5"><i class="fa-solid fa-server"></i> 1. QUẢN TRỊ HẠ TẦNG & TÀI KHOẢN NGƯỜI DÙNG</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Tạo, Khóa, Mở khóa tài khoản & Gán vai trò</td>
-                                            <td class="text-center perm-allow"><i class="fa-solid fa-circle-check"></i> Toàn quyền</td>
-                                            <td class="text-center perm-deny"><i class="fa-solid fa-circle-xmark"></i> Không có quyền</td>
-                                            <td class="text-center perm-deny"><i class="fa-solid fa-circle-xmark"></i> Không có quyền</td>
-                                            <td class="text-center perm-deny"><i class="fa-solid fa-circle-xmark"></i> Không có quyền</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Kiểm tra nhật ký hệ thống (Audit Logs) & An ninh</td>
-                                            <td class="text-center perm-allow"><i class="fa-solid fa-circle-check"></i> Toàn quyền</td>
-                                            <td class="text-center perm-deny"><i class="fa-solid fa-circle-xmark"></i> Không có quyền</td>
-                                            <td class="text-center perm-deny"><i class="fa-solid fa-circle-xmark"></i> Không có quyền</td>
-                                            <td class="text-center perm-deny"><i class="fa-solid fa-circle-xmark"></i> Không có quyền</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Sao lưu và phục hồi dữ liệu định kỳ/sự cố</td>
-                                            <td class="text-center perm-allow"><i class="fa-solid fa-circle-check"></i> Toàn quyền</td>
-                                            <td class="text-center perm-deny"><i class="fa-solid fa-circle-xmark"></i> Không có quyền</td>
-                                            <td class="text-center perm-deny"><i class="fa-solid fa-circle-xmark"></i> Không có quyền</td>
-                                            <td class="text-center perm-deny"><i class="fa-solid fa-circle-xmark"></i> Không có quyền</td>
-                                        </tr>
-
-                                        <!-- Group 2: Nghiệp vụ Sư phạm & Học vụ (Điểm cốt lõi đề bài) -->
-                                        <tr class="row-group-title highlight-group">
-                                            <td colspan="5"><i class="fa-solid fa-chalkboard-user"></i> 2. NGHIỆP VỤ HỌC VỤ & SƯ PHẠM (GIỚI HẠN QUYỀN ADMIN)</td>
-                                        </tr>
-                                        <tr class="prohibited-row">
-                                            <td>
-                                                <strong>Nhập điểm / Sửa điểm học sinh</strong>
-                                                <div class="sub-explain text-danger"><i class="fa-solid fa-lock"></i> Admin không mặc nhiên được phép can thiệp</div>
-                                            </td>
-                                            <td class="text-center perm-strictly-denied">
-                                                <i class="fa-solid fa-ban"></i> <strong>CẤM TUYỆT ĐỐI</strong>
-                                            </td>
-                                            <td class="text-center perm-partial">
-                                                <i class="fa-solid fa-eye"></i> Kiểm tra & Lưu trữ
-                                            </td>
-                                            <td class="text-center perm-allow">
-                                                <i class="fa-solid fa-circle-check"></i> <strong>Toàn quyền (Lớp mình dạy)</strong>
-                                            </td>
-                                            <td class="text-center perm-view">
-                                                <i class="fa-solid fa-eye"></i> Chỉ xem điểm cá nhân
-                                            </td>
-                                        </tr>
-                                        <tr class="prohibited-row">
-                                            <td>
-                                                <strong>Điểm danh chuyên cần học sinh</strong>
-                                                <div class="sub-explain text-danger"><i class="fa-solid fa-lock"></i> Nghiệp vụ của Giáo viên đứng lớp</div>
-                                            </td>
-                                            <td class="text-center perm-strictly-denied">
-                                                <i class="fa-solid fa-ban"></i> <strong>CẤM TUYỆT ĐỐI</strong>
-                                            </td>
-                                            <td class="text-center perm-partial">
-                                                <i class="fa-solid fa-check"></i> Hỗ trợ khi có phép
-                                            </td>
-                                            <td class="text-center perm-allow">
-                                                <i class="fa-solid fa-circle-check"></i> <strong>Toàn quyền buổi học</strong>
-                                            </td>
-                                            <td class="text-center perm-view">
-                                                <i class="fa-solid fa-eye"></i> Chỉ xem lịch sử
-                                            </td>
-                                        </tr>
-                                        <tr class="prohibited-row">
-                                            <td>
-                                                <strong>Đăng ký lớp học / Xếp thời khóa biểu</strong>
-                                                <div class="sub-explain text-danger"><i class="fa-solid fa-lock"></i> Thẩm quyền đào tạo của Giáo vụ</div>
-                                            </td>
-                                            <td class="text-center perm-strictly-denied">
-                                                <i class="fa-solid fa-ban"></i> <strong>CẤM TUYỆT ĐỐI</strong>
-                                            </td>
-                                            <td class="text-center perm-allow">
-                                                <i class="fa-solid fa-circle-check"></i> <strong>Toàn quyền nghiệp vụ</strong>
-                                            </td>
-                                            <td class="text-center perm-view">
-                                                <i class="fa-solid fa-eye"></i> Xem lịch dạy
-                                            </td>
-                                            <td class="text-center perm-partial">
-                                                <i class="fa-solid fa-pen-to-square"></i> Đăng ký theo kỳ mở
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==================== TAB 5: NHẬT KÝ HỆ THỐNG (AUDIT LOGS) ==================== -->
-                <section id="tab-audit-logs" class="tab-pane">
-                    <div class="section-header">
-                        <div>
-                            <h2 class="section-title">Nhật Ký Kiểm Tra Hệ Thống (Audit & Security Logs)</h2>
-                            <p class="section-desc">Ghi vết toàn bộ hành vi: tạo/khóa/mở khóa tài khoản, thay đổi quyền, thu hồi token phiên, sao lưu và cảnh báo vi phạm</p>
-                        </div>
-                        <div class="header-actions">
-                            <button class="btn btn-outline" onclick="exportAuditLogsCSV()">
-                                <i class="fa-solid fa-file-csv"></i>
-                                <span>Xuất CSV</span>
-                            </button>
-                            <button class="btn btn-outline" onclick="exportAuditLogsJSON()">
-                                <i class="fa-solid fa-file-code"></i>
-                                <span>Xuất JSON</span>
-                            </button>
-                            <button class="btn btn-primary" onclick="clearFilterLogs()">
-                                <i class="fa-solid fa-rotate-right"></i>
-                                <span>Làm mới nhật ký</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Log Filters Card -->
-                    <div class="filter-toolbar card">
-                        <div class="search-box">
-                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                            <input type="text" id="logSearchInput" placeholder="Tìm kiếm theo mã log, tác nhân, tài khoản đích, nội dung..." oninput="handleLogFilter()">
+                            <p class="field-hint">Tài khoản phải gắn đúng hồ sơ nghiệp vụ khi vai trò yêu cầu.</p>
                         </div>
 
-                        <div class="filter-group">
-                            <label><i class="fa-solid fa-list-check"></i> Hành động:</label>
-                            <select id="logActionFilter" onchange="handleLogFilter()">
-                                <option value="ALL">Tất cả hành động</option>
-                                <option value="ACCOUNT_CREATE">Tạo tài khoản</option>
-                                <option value="ACCOUNT_LOCK">Khóa tài khoản</option>
-                                <option value="ACCOUNT_UNLOCK">Mở khóa tài khoản</option>
-                                <option value="ROLE_CHANGE">Đổi vai trò</option>
-                                <option value="REVERIFY_PERMS">Kiểm tra lại quyền</option>
-                                <option value="BACKUP_CREATE">Sao lưu dữ liệu</option>
-                                <option value="BACKUP_RESTORE">Phục hồi dữ liệu</option>
-                                <option value="ACCESS_VIOLATION">Cảnh báo vượt quyền</option>
-                            </select>
-                        </div>
-
-                        <div class="filter-group">
-                            <label><i class="fa-solid fa-shield"></i> Cấp độ:</label>
-                            <select id="logSeverityFilter" onchange="handleLogFilter()">
-                                <option value="ALL">Tất cả cấp độ</option>
-                                <option value="INFO">Thông tin (Info)</option>
-                                <option value="WARNING">Cảnh báo (Warning)</option>
-                                <option value="SECURITY">An ninh (Security)</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Log Table Card -->
-                    <div class="card mt-16">
-                        <div class="card-body p-0">
-                            <div class="table-responsive">
-                                <table class="custom-table" id="auditLogsTable">
-                                    <thead>
-                                        <tr>
-                                            <th>Mã Log & Thời gian</th>
-                                            <th>Tác nhân (Actor / IP)</th>
-                                            <th>Hành vi (Action)</th>
-                                            <th>Tài khoản đích</th>
-                                            <th>Hồ sơ nghiệp vụ liên đới</th>
-                                            <th>Chi tiết & Trạng thái phiên</th>
-                                            <th>Chi tiết</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="auditLogsTableBody">
-                                        <!-- Rendered by JS -->
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==================== TAB 6: SAO LƯU & PHỤC HỒI DỮ LIỆU ==================== -->
-                <section id="tab-backup" class="tab-pane">
-                    <div class="section-header">
-                        <div>
-                            <h2 class="section-title">Sao Lưu & Phục Hồi Theo Quy Trình Vận Hành</h2>
-                            <p class="section-desc">Bảo đảm an toàn dữ liệu, tính toàn vẹn (SHA-256 Checksum) và quy trình phục hồi nhiều bước tránh rủi ro mất mát</p>
-                        </div>
-                        <div class="header-actions">
-                            <button class="btn btn-primary" onclick="openManualBackupModal()">
-                                <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <span>Khởi tạo bản sao lưu mới</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Backup Process & Status Cards -->
-                    <div class="backup-status-grid">
-                        <div class="card backup-info-card">
-                            <div class="backup-card-head">
-                                <div class="backup-icon-box bg-green">
-                                    <i class="fa-solid fa-clock-rotate-left"></i>
-                                </div>
-                                <div>
-                                    <h4 class="backup-title">Lịch Sao Lưu Tự Động</h4>
-                                    <span class="badge badge-success">Đang kích hoạt</span>
-                                </div>
-                            </div>
-                            <div class="backup-details mt-12">
-                                <p><strong>Tần suất:</strong> Hằng ngày vào lúc 02:00:00 AM (Giờ ít tải)</p>
-                                <p><strong>Lưu giữ:</strong> 30 ngày trên Cold Storage mã hóa AES-256</p>
-                                <p><strong>RPO (Mất dữ liệu tối đa):</strong> &lt; 24h | <strong>RTO (Thời gian phục hồi):</strong> &lt; 15 phút</p>
-                            </div>
-                        </div>
-
-                        <div class="card backup-info-card">
-                            <div class="backup-card-head">
-                                <div class="backup-icon-box bg-blue">
-                                    <i class="fa-solid fa-hard-drive"></i>
-                                </div>
-                                <div>
-                                    <h4 class="backup-title">Kho Lưu Trữ Snapshot</h4>
-                                    <span class="badge badge-neutral">Đã dùng: 1.48 GB / 50 GB</span>
-                                </div>
-                            </div>
-                            <div class="backup-details mt-12">
-                                <div class="progress-bar-container">
-                                    <div class="progress-bar-fill" style="width: 3.2%;"></div>
-                                </div>
-                                <p class="mt-8 text-muted">Vị trí lưu: Encrypted Local Cluster + Đồng bộ Google Cloud Storage Backup Vault</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Backup Snapshots List Card -->
-                    <div class="card mt-20">
-                        <div class="card-header">
-                            <h3 class="card-title"><i class="fa-solid fa-database text-red"></i> Danh Sách Bản Sao Lưu Hệ Thống (Snapshots)</h3>
-                            <span class="badge badge-neutral" id="backup-count-badge">4 Bản sao lưu khả dụng</span>
-                        </div>
-                        <div class="card-body p-0">
-                            <div class="table-responsive">
-                                <table class="custom-table" id="backupsTable">
-                                    <thead>
-                                        <tr>
-                                            <th>Tên tệp Snapshot</th>
-                                            <th>Loại sao lưu</th>
-                                            <th>Dung lượng</th>
-                                            <th>Thời điểm sao lưu</th>
-                                            <th>Mã kiểm tra Checksum (SHA-256)</th>
-                                            <th>Tính toàn vẹn</th>
-                                            <th>Thao tác vận hành</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="backupsTableBody">
-                                        <!-- Rendered by JS -->
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Disaster Recovery Operational Checklist -->
-                    <div class="card mt-20">
-                        <div class="card-header">
-                            <h3 class="card-title"><i class="fa-solid fa-clipboard-check text-red"></i> Quy Trình Chuẩn Phục Hồi Sự Cố (Disaster Recovery Protocol)</h3>
-                        </div>
-                        <div class="card-body">
-                            <div class="workflow-steps">
-                                <div class="workflow-step">
-                                    <div class="step-num">1</div>
-                                    <div class="step-content">
-                                        <h5>Tạm khóa truy cập người dùng (Lockdown Maintenance)</h5>
-                                        <p>Chuyển website sang chế độ bảo trì để ngăn chặn việc ghi dữ liệu mới không đồng bộ trong quá trình phục hồi.</p>
-                                    </div>
-                                </div>
-                                <div class="workflow-step">
-                                    <div class="step-num">2</div>
-                                    <div class="step-content">
-                                        <h5>Xác thực chữ ký Checksum SHA-256</h5>
-                                        <p>So khớp mã băm SHA-256 của tệp snapshot để chắc chắn tệp không bị giả mạo hay hỏng hóc trong kho lưu trữ.</p>
-                                    </div>
-                                </div>
-                                <div class="workflow-step">
-                                    <div class="step-num">3</div>
-                                    <div class="step-content">
-                                        <h5>Nhập mã xác nhận quản trị & Thực hiện Rollback</h5>
-                                        <p>Xác thực hai yếu tố (2FA) của Quản trị viên Kỹ thuật trước khi tiến hành nạp cơ sở dữ liệu.</p>
-                                    </div>
-                                </div>
-                                <div class="workflow-step">
-                                    <div class="step-num">4</div>
-                                    <div class="step-content">
-                                        <h5>Thu hồi phiên & Kiểm tra lại quyền (Re-verify Authorization)</h5>
-                                        <p>Toàn bộ token đăng nhập hiện có sẽ bị hủy bỏ, buộc người dùng đăng nhập lại và kiểm tra lại vai trò hiệu lực.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==================== TAB 7: CHÍNH SÁCH & AN TOÀN ==================== -->
-                <section id="tab-policies" class="tab-pane">
-                    <div class="section-header">
-                        <div>
-                            <h2 class="section-title">Chính Sách Vận Hành & An Toàn Dữ Liệu</h2>
-                            <p class="section-desc">Các điều khoản ràng buộc pháp lý, chuẩn mực kỹ thuật và quy chế vận hành nội bộ của Trung tâm Ngoại ngữ Song Ka Edu</p>
-                        </div>
-                    </div>
-
-                    <div class="policies-container">
-                        <div class="policy-card card">
-                            <div class="policy-icon bg-red"><i class="fa-solid fa-user-lock"></i></div>
-                            <div class="policy-body">
-                                <h3>Quy định về Khóa tài khoản và Bảo lưu hồ sơ</h3>
-                                <p>
-                                    Khi một tài khoản người dùng (Học sinh, Giáo viên, Giáo vụ) bị khóa bởi Quản trị viên:
-                                </p>
-                                <ul>
-                                    <li>Hành động khóa <strong>chỉ có hiệu lực ngăn chặn đăng nhập và thực hiện thao tác</strong> trên giao diện người dùng.</li>
-                                    <li>Toàn bộ hồ sơ cá nhân, kết quả học tập, điểm danh, bài kiểm tra, nhật ký tin nhắn và lịch sử giao dịch được <strong>bảo lưu vĩnh viễn</strong> trong cơ sở dữ liệu.</li>
-                                    <li>Tuyệt đối không thực hiện thao tác xóa vật lý (Hard Delete) đối với hồ sơ học sinh hoặc nhân sự đã từng phát sinh dữ liệu trong hệ thống.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="policy-card card">
-                            <div class="policy-icon bg-blue"><i class="fa-solid fa-arrows-rotate"></i></div>
-                            <div class="policy-body">
-                                <h3>Cơ chế Kiểm tra lại quyền (Re-verification Mechanism)</h3>
-                                <p>
-                                    Để ngăn chặn lỗ hổng leo thang đặc quyền (Privilege Escalation) và duy trì tính nhất quán:
-                                </p>
-                                <ul>
-                                    <li>Bất kỳ thao tác thay đổi vai trò hoặc khóa tài khoản nào đều ngay lập tức <strong>hủy bỏ (Revoke) JWT Token / Session ID</strong> hiện hành trên máy chủ.</li>
-                                    <li>Trước khi người dùng gửi yêu cầu (Request) tiếp theo, hệ thống bắt buộc chạy bộ kiểm tra quyền hạn (IAM Interceptor) để xác thực trạng thái mới nhất từ cơ sở dữ liệu.</li>
-                                    <li>Quản trị viên có công cụ "Kiểm tra lại quyền" để kích hoạt cưỡng chế re-validation cho từng tài khoản hoặc toàn hệ thống.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="policy-card card">
-                            <div class="policy-icon bg-amber"><i class="fa-solid fa-shield-halved"></i></div>
-                            <div class="policy-body">
-                                <h3>Ranh giới Quản trị Kỹ thuật vs Nghiệp vụ Sư phạm</h3>
-                                <p>
-                                    Đảm bảo tính trung thực và khách quan tuyệt đối trong giáo dục:
-                                </p>
-                                <ul>
-                                    <li>Quản trị viên là nhân sự phụ trách kỹ thuật công nghệ thông tin, không tham gia vào hội đồng sư phạm.</li>
-                                    <li>Mã nguồn và chính sách cơ sở dữ liệu chặn quyền sửa đổi trực tiếp các bảng: <code>student_grades</code>, <code>class_attendance</code>, <code>class_registrations</code> từ tài khoản kỹ thuật.</li>
-                                    <li>Mọi can thiệp bất thường sẽ bị kích hoạt cảnh báo nguy cấp (Critical Security Alert) và gửi email trực tiếp tới Ban Giám Đốc trung tâm.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
-        </main>
-    </div>
-
-    <!-- ==================== MODALS ==================== -->
-
-    <!-- Modal 1: Tạo tài khoản mới -->
-    <div class="modal-backdrop" id="modalCreateAccount">
-        <div class="modal-dialog modal-md">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3 class="modal-title"><i class="fa-solid fa-user-plus text-red"></i> Khởi Tạo Tài Khoản Người Dùng Mới</h3>
-                    <button class="modal-close" onclick="closeModal('modalCreateAccount')">&times;</button>
-                </div>
-                <form id="createAccountForm" onsubmit="handleCreateAccountSubmit(event)">
-                    <div class="modal-body">
-                        <div class="form-alert-notice">
-                            <i class="fa-solid fa-circle-exclamation"></i>
-                            <span>Tài khoản bắt buộc phải được gắn đúng hồ sơ nghiệp vụ tương ứng trước khi cấp phát quyền truy cập.</span>
-                        </div>
-
-                        <div class="form-grid-2">
-                            <div class="form-group">
-                                <label for="newUsername">Tên đăng nhập <span class="text-danger">*</span></label>
-                                <input type="text" id="newUsername" required placeholder="vd: gv.huonglan, hs.minhtri" pattern="^[a-zA-Z0-9._]{3,30}$" title="Chữ thường, số, dấu chấm hoặc gạch dưới">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="newFullName">Họ và tên người dùng <span class="text-danger">*</span></label>
-                                <input type="text" id="newFullName" required placeholder="vd: Nguyễn Hương Lan">
-                            </div>
-                        </div>
-
-                        <div class="form-grid-2">
-                            <div class="form-group">
-                                <label for="newEmail">Email liên lạc <span class="text-danger">*</span></label>
-                                <input type="email" id="newEmail" required placeholder="vd: huonglan@songka.edu.vn">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="newPassword">Mật khẩu khởi tạo <span class="text-danger">*</span></label>
-                                <div class="input-with-button">
-                                    <input type="text" id="newPassword" required value="SongKaEdu@2026">
-                                    <button type="button" class="btn btn-sm btn-outline" onclick="generateRandomPassword()" title="Tạo mật khẩu ngẫu nhiên">
-                                        <i class="fa-solid fa-dice"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Chọn vai trò -->
-                        <div class="form-group mt-12">
-                            <label for="newRoleSelect">Gán vai trò nhiệm vụ <span class="text-danger">*</span></label>
-                            <select id="newRoleSelect" required onchange="handleNewRoleChange()">
-                                <option value="" disabled selected>-- Chọn vai trò theo nhiệm vụ xác nhận --</option>
-                                <option value="teacher">Giáo viên (Teacher) - Nhập điểm, điểm danh lớp phụ trách</option>
-                                <option value="student">Học sinh (Student) - Xem điểm, xem lịch, nộp bài</option>
-                                <option value="staff">Giáo vụ (Academic Staff) - Quản lý lớp, thời khóa biểu</option>
-                                <option value="admin">Quản trị viên (Admin) - Quản trị kỹ thuật, tài khoản & an ninh</option>
-                            </select>
-                        </div>
-
-                        <!-- Chọn hồ sơ nghiệp vụ gắn kèm (Dynamic based on Role) -->
-                        <div class="form-group mt-12" id="profileSelectorGroup">
-                            <label for="newProfileSelect">
-                                <i class="fa-solid fa-link text-red"></i> 
-                                <span id="profileSelectLabel">Liên kết hồ sơ nghiệp vụ:</span> <span class="text-danger">*</span>
-                            </label>
-                            <select id="newProfileSelect" required>
-                                <option value="" disabled selected>-- Vui lòng chọn vai trò trước --</option>
-                            </select>
-                            <small class="field-help" id="profileSelectHelp">
-                                Bắt buộc chọn hồ sơ thực tế trong danh mục của trung tâm để gắn đúng vai trò.
-                            </small>
-                        </div>
-
-                        <!-- Ghi chú nhiệm vụ được xác nhận -->
-                        <div class="form-group mt-12">
-                            <label for="newAuthDoc">Căn cứ giao nhiệm vụ / Quyết định tiếp nhận <span class="text-danger">*</span></label>
-                            <input type="text" id="newAuthDoc" required placeholder="vd: QĐ-2026/SKE-NS04, HĐĐT-8891, Hồ sơ tuyển sinh K24">
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline" onclick="closeModal('modalCreateAccount')">Hủy bỏ</button>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fa-solid fa-check"></i> Xác nhận & Khởi tạo tài khoản
+                        <button type="submit" class="btn-primary">
+                            <i class="fa-solid fa-circle-plus"></i>
+                            <span>Tạo tài khoản & Cấp quyền</span>
                         </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 2: Khóa tài khoản kèm lý do & Bảo lưu hồ sơ -->
-    <div class="modal-backdrop" id="modalLockAccount">
-        <div class="modal-dialog modal-sm">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3 class="modal-title"><i class="fa-solid fa-lock text-red"></i> Khóa Quyền Truy Cập Tài Khoản</h3>
-                    <button class="modal-close" onclick="closeModal('modalLockAccount')">&times;</button>
+                    </form>
                 </div>
-                <form id="lockAccountForm" onsubmit="handleLockAccountSubmit(event)">
-                    <input type="hidden" id="lockTargetAccountId">
-                    <div class="modal-body">
-                        <div class="lock-notice-box">
-                            <div class="notice-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                            <div>
-                                <strong>QUY TẮC BẢO LƯU DỮ LIỆU:</strong>
-                                <p>Khóa tài khoản <strong>chỉ ngăn chặn việc đăng nhập</strong> vào hệ thống. Mọi hồ sơ học tập, lịch sử giảng dạy và dữ liệu phát sinh của người dùng vẫn được <strong>bảo lưu nguyên vẹn 100%</strong>.</p>
-                            </div>
-                        </div>
 
-                        <div class="user-to-lock-card mt-12">
-                            <div>
-                                <strong id="lockTargetUsername" style="font-size: 1.05rem; color: #991b1b;">user.demo</strong>
-                                <div id="lockTargetFullName" class="text-muted">Nguyễn Văn Demo</div>
-                            </div>
-                            <span class="badge badge-warning" id="lockTargetRoleBadge">Giáo viên</span>
-                        </div>
+                <!-- Cột phải: Bảng Danh Sách Tài Khoản (Use Cases: Khóa tài khoản, Mở khóa tài khoản) -->
+                <div class="panel-card">
+                    <h3 class="panel-card-title">
+                        <i class="fa-solid fa-list-check"></i> Danh Sách Tài Khoản & Thao Tác Khóa/Mở Khóa
+                    </h3>
 
-                        <div class="form-group mt-16">
-                            <label for="lockReasonSelect">Lý do khóa tài khoản <span class="text-danger">*</span></label>
-                            <select id="lockReasonSelect" required>
-                                <option value="" disabled selected>-- Chọn lý do khóa --</option>
-                                <option value="Bảo lưu khóa học (Học sinh tạm nghỉ)">Học sinh có đơn xin bảo lưu khóa học</option>
-                                <option value="Tạm hoãn công tác / Nghỉ việc">Giáo viên / Nhân viên tạm hoãn công tác hoặc chấm dứt hợp đồng</option>
-                                <option value="Nghi ngờ vi phạm an toàn thông tin / Rò rỉ thông tin">Nghi ngờ vi phạm an ninh, rò rỉ thông tin đăng nhập</option>
-                                <option value="Yêu cầu kiểm tra lại quyền từ Ban Giám Đốc">Yêu cầu kiểm tra & thu hồi quyền theo quyết định BGĐ</option>
-                                <option value="Hết hạn khóa đào tạo">Hết hạn khóa đào tạo</option>
-                                <option value="Khác">Lý do khác...</option>
-                            </select>
-                        </div>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Tên đăng nhập / Họ tên</th>
+                                    <th>Vai trò</th>
+                                    <th>Hồ sơ nghiệp vụ gắn kèm</th>
+                                    <th>Trạng thái tài khoản</th>
+                                    <th>Kiểm tra quyền</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dòng 1: Giáo viên đang hoạt động -->
+                                <tr>
+                                    <td>
+                                        <strong>gv.david</strong><br>
+                                        <span class="field-hint">ThS. David Miller</span>
+                                    </td>
+                                    <td><span class="badge-role badge-role-teacher">Giáo viên</span></td>
+                                    <td><span class="code-tag">GV-01</span> IELTS 8.5 CELTA</td>
+                                    <td><span class="status-badge status-active"><i class="fa-solid fa-check"></i> Hoạt động</span></td>
+                                    <td><span class="status-verified"><i class="fa-solid fa-shield-check"></i> Đã xác thực</span></td>
+                                    <td>
+                                        <a href="#modal_lock_demo" class="btn-action-sm btn-lock" title="Khóa tài khoản: Chỉ ngăn truy cập, không xóa hồ sơ">
+                                            <i class="fa-solid fa-lock"></i> Khóa
+                                        </a>
+                                    </td>
+                                </tr>
 
-                        <div class="form-group mt-12">
-                            <label for="lockReasonDetail">Ghi chú cụ thể / Số quyết định <span class="text-danger">*</span></label>
-                            <textarea id="lockReasonDetail" rows="2" required placeholder="Ghi rõ thông tin để lưu vào nhật ký an ninh hệ thống..."></textarea>
-                        </div>
+                                <!-- Dòng 2: Học sinh đang bị khóa (Bảo lưu học tập) -->
+                                <tr>
+                                    <td>
+                                        <strong>hs.giabao</strong><br>
+                                        <span class="field-hint">Vũ Gia Bảo</span>
+                                    </td>
+                                    <td><span class="badge-role badge-role-student">Học sinh</span></td>
+                                    <td><span class="code-tag">HS-03</span> Lớp Starter 1 K25</td>
+                                    <td>
+                                        <span class="status-badge status-locked" title="Khóa chỉ ngăn truy cập, toàn bộ kết quả học tập và hồ sơ được bảo lưu nguyên vẹn">
+                                            <i class="fa-solid fa-lock"></i> Đã khóa (Bảo lưu dữ liệu)
+                                        </span>
+                                    </td>
+                                    <td><span class="status-verified" style="color: #d97706;"><i class="fa-solid fa-arrows-rotate"></i> Cần kiểm tra</span></td>
+                                    <td>
+                                        <button class="btn-action-sm btn-unlock" title="Mở khóa tài khoản">
+                                            <i class="fa-solid fa-lock-open"></i> Mở khóa
+                                        </button>
+                                    </td>
+                                </tr>
 
-                        <div class="form-check mt-12">
-                            <input type="checkbox" id="lockRevokeSessions" checked disabled>
-                            <label for="lockRevokeSessions">
-                                <strong>Cưỡng chế thu hồi token:</strong> Hủy ngay mọi phiên làm việc hiện tại và buộc kiểm tra lại quyền trước yêu cầu tiếp theo.
-                            </label>
-                        </div>
+                                <!-- Dòng 3: Giáo vụ đang hoạt động -->
+                                <tr>
+                                    <td>
+                                        <strong>staff.thanhtam</strong><br>
+                                        <span class="field-hint">Trần Thanh Tâm</span>
+                                    </td>
+                                    <td><span class="badge-role badge-role-staff">Giáo vụ</span></td>
+                                    <td><span class="code-tag">NV-01</span> Phòng Quản lý Lớp</td>
+                                    <td><span class="status-badge status-active"><i class="fa-solid fa-check"></i> Hoạt động</span></td>
+                                    <td><span class="status-verified"><i class="fa-solid fa-shield-check"></i> Đã xác thực</span></td>
+                                    <td>
+                                        <button class="btn-action-sm btn-lock" title="Khóa tài khoản">
+                                            <i class="fa-solid fa-lock"></i> Khóa
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Dòng 4: Giáo viên bị khóa do tạm ngưng công tác -->
+                                <tr>
+                                    <td>
+                                        <strong>gv.huonglan</strong><br>
+                                        <span class="field-hint">Nguyễn Hương Lan</span>
+                                    </td>
+                                    <td><span class="badge-role badge-role-teacher">Giáo viên</span></td>
+                                    <td><span class="code-tag">GV-02</span> TOEIC & Giao tiếp</td>
+                                    <td>
+                                        <span class="status-badge status-locked" title="Khóa chỉ ngăn truy cập, lịch sử giảng dạy được bảo lưu tuyệt đối">
+                                            <i class="fa-solid fa-lock"></i> Đã khóa (Bảo lưu dữ liệu)
+                                        </span>
+                                    </td>
+                                    <td><span class="status-verified" style="color: #d97706;"><i class="fa-solid fa-arrows-rotate"></i> Cần kiểm tra</span></td>
+                                    <td>
+                                        <button class="btn-action-sm btn-unlock" title="Mở khóa tài khoản">
+                                            <i class="fa-solid fa-lock-open"></i> Mở khóa
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Dòng 5: Quản trị viên hệ thống -->
+                                <tr>
+                                    <td>
+                                        <strong>it.admin</strong><br>
+                                        <span class="field-hint">Admin Kỹ thuật</span>
+                                    </td>
+                                    <td><span class="badge-role badge-role-admin">Quản trị viên</span></td>
+                                    <td><span class="code-tag">IT-01</span> Ban Kỹ thuật & Hạ tầng</td>
+                                    <td><span class="status-badge status-active"><i class="fa-solid fa-check"></i> Hoạt động</span></td>
+                                    <td><span class="status-verified"><i class="fa-solid fa-shield-check"></i> Đã xác thực</span></td>
+                                    <td>
+                                        <button class="btn-action-sm btn-verify" title="Kiểm tra lại quyền trước yêu cầu tiếp theo">
+                                            <i class="fa-solid fa-shield-virus"></i> Kiểm tra quyền
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline" onclick="closeModal('modalLockAccount')">Đóng</button>
-                        <button type="submit" class="btn btn-danger">
-                            <i class="fa-solid fa-lock"></i> Xác nhận khóa tài khoản
+                    <p class="field-hint" style="margin-top: 10px;">
+                        <i class="fa-solid fa-circle-info text-red"></i> 
+                        <strong>Lưu ý:</strong> Khóa tài khoản chỉ thu hồi phiên đăng nhập, tuyệt đối không xóa hồ sơ học viên, điểm số hay dữ liệu lịch sử người dùng.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             TAB 2: GÁN VAI TRÒ NHIỆM VỤ - THAY ĐỔI QUYỀN
+             (Gồm 2 Use Cases: Gán vai trò nhiệm vụ, Thay đổi quyền + Ma trận RBAC)
+             ==================================================================== -->
+        <section class="tab-content-panel" id="panel_roles">
+            <div class="section-head">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-id-card"></i> Gán Vai Trò Nhiệm Vụ & Thay Đổi Quyền
+                </h2>
+                <span class="usecase-tag">Use Cases: Gán vai trò nhiệm vụ | Thay đổi quyền</span>
+            </div>
+
+            <div class="grid-2-cols">
+                <!-- Cột trái: Form Gán Vai Trò & Thay Đổi Quyền -->
+                <div class="panel-card">
+                    <h3 class="panel-card-title">
+                        <i class="fa-solid fa-user-pen"></i> Phân Quyền Theo Nhiệm Vụ Được Xác Nhận
+                    </h3>
+
+                    <form action="#" method="POST">
+                        <div class="form-field">
+                            <label class="form-label">Chọn tài khoản cần điều chỉnh quyền <span class="required">*</span></label>
+                            <div class="input-box">
+                                <i class="fa-regular fa-user field-icon"></i>
+                                <select required>
+                                    <option value="" disabled selected>-- Chọn tài khoản --</option>
+                                    <option>staff.thanhtam (Trần Thanh Tâm - Hiện tại: Giáo vụ)</option>
+                                    <option>gv.david (David Miller - Hiện tại: Giáo viên)</option>
+                                    <option>hs.minhtri (Lê Minh Trí - Hiện tại: Học sinh)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label">Vai trò nhiệm vụ mới <span class="required">*</span></label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-award field-icon"></i>
+                                <select required>
+                                    <option value="" disabled selected>-- Chọn vai trò mới --</option>
+                                    <option>Giáo vụ (Academic Staff) - Quản lý lớp & điều phối</option>
+                                    <option>Giáo viên (Teacher) - Giảng dạy & nhập điểm lớp phụ trách</option>
+                                    <option>Học sinh (Student) - Tham gia học & nộp bài</option>
+                                    <option>Quản trị viên (Admin) - Kỹ thuật hạ tầng & sao lưu</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label">Gán lại hồ sơ nghiệp vụ tương thích <span class="required">*</span></label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-link field-icon"></i>
+                                <select required>
+                                    <option value="" disabled selected>-- Bắt buộc khớp với vai trò mới --</option>
+                                    <option>NV-01: Phòng Quản lý Lớp học (Khối Giáo vụ)</option>
+                                    <option>GV-01: ThS. David Miller (CELTA, Khối Giáo viên)</option>
+                                    <option>HS-01: Lê Minh Trí (Lớp IELTS Fighter, Khối Học sinh)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label">Văn bản phê duyệt / Quyết định giao nhiệm vụ <span class="required">*</span></label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-file-signature field-icon"></i>
+                                <input type="text" placeholder="vd: QĐ-2026/SKE-NS04 của Ban Giám Đốc" required>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label">Quy trình kiểm tra lại quyền (Re-verify)</label>
+                            <div class="input-box">
+                                <textarea rows="2" readonly style="background: #f9fafb; font-size: 12px; color: #6b7280;">Hệ thống tự động thu hồi phiên làm việc cũ và yêu cầu kiểm tra lại quyền hạn trước yêu cầu tiếp theo của người dùng.</textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                            <span>Cập nhật vai trò & Kiểm tra lại quyền</span>
                         </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 3: Mở khóa tài khoản -->
-    <div class="modal-backdrop" id="modalUnlockAccount">
-        <div class="modal-dialog modal-sm">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3 class="modal-title"><i class="fa-solid fa-lock-open text-green"></i> Mở Khóa Truy Cập Tài Khoản</h3>
-                    <button class="modal-close" onclick="closeModal('modalUnlockAccount')">&times;</button>
+                    </form>
                 </div>
-                <form id="unlockAccountForm" onsubmit="handleUnlockAccountSubmit(event)">
-                    <input type="hidden" id="unlockTargetAccountId">
-                    <div class="modal-body">
-                        <p>Xác nhận mở khóa quyền truy cập cho tài khoản:</p>
-                        <div class="user-to-lock-card mt-12">
-                            <div>
-                                <strong id="unlockTargetUsername" style="font-size: 1.05rem; color: #166534;">user.demo</strong>
-                                <div id="unlockTargetFullName" class="text-muted">Nguyễn Văn Demo</div>
-                            </div>
-                            <span class="badge badge-success">Sẵn sàng mở</span>
-                        </div>
 
-                        <div class="form-group mt-16">
-                            <label for="unlockReason">Căn cứ mở khóa / Quyết định kích hoạt lại <span class="text-danger">*</span></label>
-                            <input type="text" id="unlockReason" required placeholder="vd: Học sinh quay lại sau bảo lưu, QĐ tiếp nhận lại GV...">
-                        </div>
+                <!-- Cột phải: Ma Trận Phân Định Thẩm Quyền (Ranh giới quyền hạn) -->
+                <div class="panel-card">
+                    <h3 class="panel-card-title">
+                        <i class="fa-solid fa-scale-balanced"></i> Ranh Giới Đặc Quyền (Quyền Quản Trị vs Sư Phạm)
+                    </h3>
+                    <p class="field-hint" style="margin-bottom: 12px;">
+                        <strong>Nguyên tắc phân tách trách nhiệm:</strong> Quyền quản trị kỹ thuật KHÔNG mặc nhiên cho phép sửa điểm, điểm danh hay đăng ký lớp.
+                    </p>
 
-                        <div class="form-alert-notice mt-12">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>Sau khi mở khóa, hệ thống sẽ yêu cầu người dùng xác thực lại mật khẩu và kiểm tra lại quyền hạn khi đăng nhập.</span>
-                        </div>
+                    <div class="table-wrap">
+                        <table class="rbac-matrix">
+                            <thead>
+                                <tr>
+                                    <th>Chức năng nghiệp vụ</th>
+                                    <th>Quản Trị Viên (Admin)</th>
+                                    <th>Giáo Vụ</th>
+                                    <th>Giáo Viên</th>
+                                    <th>Học Sinh</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Tạo, Khóa, Mở khóa tài khoản</td>
+                                    <td class="perm-allow"><i class="fa-solid fa-check"></i> Toàn quyền</td>
+                                    <td class="perm-deny"><i class="fa-solid fa-xmark"></i> Không</td>
+                                    <td class="perm-deny"><i class="fa-solid fa-xmark"></i> Không</td>
+                                    <td class="perm-deny"><i class="fa-solid fa-xmark"></i> Không</td>
+                                </tr>
+                                <tr>
+                                    <td>Sao lưu & Phục hồi dữ liệu</td>
+                                    <td class="perm-allow"><i class="fa-solid fa-check"></i> Toàn quyền</td>
+                                    <td class="perm-deny"><i class="fa-solid fa-xmark"></i> Không</td>
+                                    <td class="perm-deny"><i class="fa-solid fa-xmark"></i> Không</td>
+                                    <td class="perm-deny"><i class="fa-solid fa-xmark"></i> Không</td>
+                                </tr>
+                                <tr>
+                                    <td>Kiểm tra nhật ký hệ thống</td>
+                                    <td class="perm-allow"><i class="fa-solid fa-check"></i> Toàn quyền</td>
+                                    <td class="perm-deny"><i class="fa-solid fa-xmark"></i> Không</td>
+                                    <td class="perm-deny"><i class="fa-solid fa-xmark"></i> Không</td>
+                                    <td class="perm-deny"><i class="fa-solid fa-xmark"></i> Không</td>
+                                </tr>
+                                <tr style="background: #fff5f5;">
+                                    <td>
+                                        <strong>Nhập điểm / Sửa điểm học sinh</strong><br>
+                                        <span style="font-size: 11px; color: #dc2626;">(Nghiệp vụ sư phạm)</span>
+                                    </td>
+                                    <td class="perm-deny">
+                                        <i class="fa-solid fa-ban"></i> CẤM TUYỆT ĐỐI
+                                    </td>
+                                    <td class="perm-limited"><i class="fa-solid fa-eye"></i> Kiểm tra & Lưu</td>
+                                    <td class="perm-allow"><i class="fa-solid fa-check"></i> Toàn quyền (Lớp dạy)</td>
+                                    <td class="perm-limited"><i class="fa-solid fa-eye"></i> Chỉ xem cá nhân</td>
+                                </tr>
+                                <tr style="background: #fff5f5;">
+                                    <td>
+                                        <strong>Điểm danh học sinh</strong><br>
+                                        <span style="font-size: 11px; color: #dc2626;">(Giáo viên đứng lớp)</span>
+                                    </td>
+                                    <td class="perm-deny">
+                                        <i class="fa-solid fa-ban"></i> CẤM TUYỆT ĐỐI
+                                    </td>
+                                    <td class="perm-limited"><i class="fa-solid fa-check"></i> Hỗ trợ phép</td>
+                                    <td class="perm-allow"><i class="fa-solid fa-check"></i> Toàn quyền (Buổi học)</td>
+                                    <td class="perm-limited"><i class="fa-solid fa-eye"></i> Chỉ xem cá nhân</td>
+                                </tr>
+                                <tr style="background: #fff5f5;">
+                                    <td>
+                                        <strong>Đăng ký lớp / Xếp thời khóa biểu</strong><br>
+                                        <span style="font-size: 11px; color: #dc2626;">(Nghiệp vụ giáo vụ)</span>
+                                    </td>
+                                    <td class="perm-deny">
+                                        <i class="fa-solid fa-ban"></i> CẤM TUYỆT ĐỐI
+                                    </td>
+                                    <td class="perm-allow"><i class="fa-solid fa-check"></i> Toàn quyền nghiệp vụ</td>
+                                    <td class="perm-limited"><i class="fa-solid fa-eye"></i> Xem lịch dạy</td>
+                                    <td class="perm-limited"><i class="fa-solid fa-check"></i> Đăng ký theo đợt</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline" onclick="closeModal('modalUnlockAccount')">Hủy bỏ</button>
-                        <button type="submit" class="btn btn-success">
-                            <i class="fa-solid fa-lock-open"></i> Kích hoạt mở khóa
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             TAB 3: KIỂM TRA NHẬT KÝ (AUDIT LOGS)
+             (Use Case: Kiểm tra nhật ký)
+             ==================================================================== -->
+        <section class="tab-content-panel" id="panel_logs">
+            <div class="section-head">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-clipboard-list"></i> Kiểm Tra Nhật Ký Hệ Thống (Audit Logs)
+                </h2>
+                <span class="usecase-tag">Use Case: Kiểm tra nhật ký</span>
+            </div>
+
+            <div class="panel-card">
+                <!-- Thanh tìm kiếm & lọc nhật ký -->
+                <div style="display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+                    <div class="input-box" style="flex: 1; min-width: 220px;">
+                        <i class="fa-solid fa-magnifying-glass field-icon"></i>
+                        <input type="text" placeholder="Tìm kiếm theo mã log, tác nhân, tài khoản đích...">
+                    </div>
+                    <div class="input-box" style="width: 200px;">
+                        <select>
+                            <option>Tất cả hành vi</option>
+                            <option>Tạo tài khoản</option>
+                            <option>Khóa tài khoản</option>
+                            <option>Mở khóa tài khoản</option>
+                            <option>Thay đổi quyền</option>
+                            <option>Sao lưu dữ liệu</option>
+                            <option>Phục hồi dữ liệu</option>
+                        </select>
+                    </div>
+                    <button class="btn-action-sm btn-verify" style="padding: 9px 16px;">
+                        <i class="fa-solid fa-filter"></i> Lọc nhật ký
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Mã Log & Thời gian</th>
+                                <th>Tác nhân (Actor)</th>
+                                <th>Hành vi nghiệp vụ</th>
+                                <th>Tài khoản đích</th>
+                                <th>Hồ sơ liên đới</th>
+                                <th>Chi tiết an ninh & Kiểm tra quyền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>LOG-095</strong><br>
+                                    <span class="field-hint">14/11/2026 08:30:15</span>
+                                </td>
+                                <td><strong>it.admin</strong> (192.168.1.100)</td>
+                                <td><span class="badge-role badge-role-admin">Đăng nhập Quản trị viên</span></td>
+                                <td><span class="code-tag">it.admin</span></td>
+                                <td>IT-01 Ban Kỹ thuật</td>
+                                <td>Đăng nhập hợp lệ. Xác thực quyền Quản trị viên thành công.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>LOG-094</strong><br>
+                                    <span class="field-hint">14/11/2026 02:00:04</span>
+                                </td>
+                                <td><strong>HỆ THỐNG (Cron)</strong></td>
+                                <td><span class="badge-role badge-role-staff">Sao lưu định kỳ</span></td>
+                                <td><span class="code-tag">DATABASE_ALL</span></td>
+                                <td>Toàn bộ hệ thống</td>
+                                <td>Tạo snapshot snapshot_daily_20261114_0200.enc (SHA-256 đã khớp).</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>LOG-093</strong><br>
+                                    <span class="field-hint">13/11/2026 16:30:22</span>
+                                </td>
+                                <td><strong>it.admin</strong> (192.168.1.100)</td>
+                                <td><span class="status-badge status-locked">Khóa tài khoản</span></td>
+                                <td><span class="code-tag">gv.huonglan</span></td>
+                                <td>GV-02 Nguyễn Hương Lan</td>
+                                <td>Khóa tạm ngưng công tác. Thu hồi phiên. Bảo lưu 100% hồ sơ giảng dạy.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>LOG-092</strong><br>
+                                    <span class="field-hint">13/11/2026 14:15:10</span>
+                                </td>
+                                <td><strong>it.admin</strong> (192.168.1.100)</td>
+                                <td><span class="badge-role badge-role-teacher">Thay đổi quyền</span></td>
+                                <td><span class="code-tag">staff.thanhtam</span></td>
+                                <td>NV-01 Phòng Lớp học</td>
+                                <td>Điều chỉnh quyền hạn theo QĐ bổ nhiệm. Thu hồi token cũ, kiểm tra lại quyền.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>LOG-091</strong><br>
+                                    <span class="field-hint">12/11/2026 09:15:44</span>
+                                </td>
+                                <td><strong>it.admin</strong> (192.168.1.100)</td>
+                                <td><span class="status-badge status-locked">Khóa tài khoản</span></td>
+                                <td><span class="code-tag">hs.giabao</span></td>
+                                <td>HS-03 Vũ Gia Bảo</td>
+                                <td>Học sinh bảo lưu 03 tháng. Chặn đăng nhập, bảo lưu 100% kết quả học tập.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             TAB 4: SAO LƯU & PHỤC HỒI DỮ LIỆU
+             (Gồm 2 Use Cases: Sao lưu, Phục hồi theo quy trình vận hành)
+             ==================================================================== -->
+        <section class="tab-content-panel" id="panel_backup">
+            <div class="section-head">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-database"></i> Sao Lưu & Phục Hồi Theo Quy Trình Vận Hành
+                </h2>
+                <span class="usecase-tag">Use Cases: Sao lưu | Phục hồi</span>
+            </div>
+
+            <div class="grid-2-cols">
+                <!-- Cột trái: Form Khởi Tạo Bản Sao Lưu (Use Case: Sao lưu) -->
+                <div class="panel-card">
+                    <h3 class="panel-card-title">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Khởi Tạo Bản Sao Lưu Mới
+                    </h3>
+
+                    <form action="#" method="POST">
+                        <div class="form-field">
+                            <label class="form-label">Phạm vi sao lưu dữ liệu <span class="required">*</span></label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-server field-icon"></i>
+                                <select required>
+                                    <option value="FULL">Sao lưu toàn diện (Toàn bộ CSDL, hồ sơ, nhật ký)</option>
+                                    <option value="ACADEMIC">Chỉ dữ liệu Học vụ (Tài khoản, hồ sơ, điểm, lớp)</option>
+                                    <option value="SECURITY">Chỉ Nhật ký an ninh & Cấu hình phân quyền</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label">Mô tả mục đích sao lưu <span class="required">*</span></label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-pen field-icon"></i>
+                                <input type="text" placeholder="vd: Sao lưu trước đợt bảo trì hệ thống" required>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label">Tiêu chuẩn toàn vẹn & Mã hóa</label>
+                            <div class="input-box">
+                                <input type="text" value="Mã hóa AES-256 | Băm toàn vẹn SHA-256" readonly style="background: #f9fafb; font-size: 12px; color: #166534; font-weight: 600;">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Bắt đầu tạo bản sao lưu</span>
                         </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 4: Đổi vai trò theo nhiệm vụ được xác nhận -->
-    <div class="modal-backdrop" id="modalChangeRole">
-        <div class="modal-dialog modal-md">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3 class="modal-title"><i class="fa-solid fa-user-pen text-red"></i> Điều Chỉnh Vai Trò & Gán Lại Hồ Sơ</h3>
-                    <button class="modal-close" onclick="closeModal('modalChangeRole')">&times;</button>
+                    </form>
                 </div>
-                <form id="changeRoleForm" onsubmit="handleChangeRoleSubmit(event)">
-                    <input type="hidden" id="changeRoleAccountId">
-                    <div class="modal-body">
-                        <div class="form-alert-notice">
-                            <i class="fa-solid fa-shield-virus"></i>
-                            <span><strong>Quy tắc bảo mật:</strong> Khi thay đổi quyền, toàn bộ quyền cũ bị thu hồi. Hệ thống sẽ buộc kiểm tra lại quyền (Re-verify permissions) trước khi thực hiện yêu cầu tiếp theo.</span>
-                        </div>
 
-                        <div class="user-to-lock-card mt-12">
-                            <div>
-                                <strong id="changeRoleUsername">username</strong>
-                                <div id="changeRoleFullName" class="text-muted">Họ tên</div>
-                            </div>
-                            <div>
-                                <span class="text-muted">Vai trò hiện tại:</span>
-                                <span class="badge badge-neutral" id="currentRoleBadge">Giáo vụ</span>
-                            </div>
-                        </div>
+                <!-- Cột phải: Quy Trình Phục Hồi & Danh Sách Bản Chụp (Use Case: Phục hồi) -->
+                <div class="panel-card">
+                    <h3 class="panel-card-title">
+                        <i class="fa-solid fa-rotate-left"></i> Phục Hồi Hệ Thống Theo Quy Trình Vận Hành
+                    </h3>
 
-                        <div class="form-group mt-16">
-                            <label for="newRoleToAssign">Vai trò mới được giao <span class="text-danger">*</span></label>
-                            <select id="newRoleToAssign" required onchange="handleChangeRoleSelectChange()">
-                                <option value="admin">Quản trị viên (Admin) - Kỹ thuật hạ tầng</option>
-                                <option value="staff">Giáo vụ (Staff) - Quản lý lớp, thời khóa biểu</option>
-                                <option value="teacher">Giáo viên (Teacher) - Giảng dạy, nhập điểm</option>
-                                <option value="student">Học sinh (Student) - Tham gia học</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group mt-12">
-                            <label for="changeRoleProfileSelect">Gán lại hồ sơ nghiệp vụ tương thích <span class="text-danger">*</span></label>
-                            <select id="changeRoleProfileSelect" required>
-                                <!-- Populated dynamically -->
-                            </select>
-                            <small class="field-help">Bắt buộc hồ sơ phải khớp với vai trò mới.</small>
-                        </div>
-
-                        <div class="form-group mt-12">
-                            <label for="roleChangeDecision">Văn bản phê duyệt nhiệm vụ / Mã quyết định <span class="text-danger">*</span></label>
-                            <input type="text" id="roleChangeDecision" required placeholder="vd: QĐ-ĐIỀU-CHUYỂN-2026/08 của Ban Giám Đốc">
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline" onclick="closeModal('modalChangeRole')">Đóng</button>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fa-solid fa-arrows-rotate"></i> Cập nhật quyền & Thu hồi phiên cũ
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 5: Tạo bản sao lưu mới (Manual Backup) -->
-    <div class="modal-backdrop" id="modalManualBackup">
-        <div class="modal-dialog modal-md">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3 class="modal-title"><i class="fa-solid fa-cloud-arrow-up text-red"></i> Khởi Tạo Bản Sao Lưu Hệ Thống</h3>
-                    <button class="modal-close" onclick="closeModal('modalManualBackup')">&times;</button>
-                </div>
-                <form id="manualBackupForm" onsubmit="handleManualBackupSubmit(event)">
-                    <div class="modal-body">
-                        <p>Quy trình tạo bản chụp dữ liệu (Snapshot) bảo đảm an toàn dữ liệu trung tâm:</p>
-                        
-                        <div class="form-group mt-12">
-                            <label for="backupScopeSelect">Phạm vi sao lưu <span class="text-danger">*</span></label>
-                            <select id="backupScopeSelect" required>
-                                <option value="FULL">Sao lưu toàn diện (Full Database + Hồ sơ + Logs + Config)</option>
-                                <option value="ACADEMIC_ONLY">Chỉ dữ liệu Học vụ (Tài khoản, Hồ sơ, Điểm số, Lớp học)</option>
-                                <option value="SECURITY_LOGS">Chỉ Nhật ký an ninh & Cấu hình kiểm tra quyền</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group mt-12">
-                            <label for="backupDescription">Mô tả lý do sao lưu <span class="text-danger">*</span></label>
-                            <input type="text" id="backupDescription" required placeholder="vd: Sao lưu trước đợt bảo trì định kỳ tháng 11/2026">
-                        </div>
-
-                        <div class="backup-progress-zone mt-16" id="backupProgressZone" style="display: none;">
-                            <div class="progress-label">
-                                <span id="backupProgressStatus">Đang đóng gói dữ liệu & sinh mã SHA-256...</span>
-                                <span id="backupProgressPercent">45%</span>
-                            </div>
-                            <div class="progress-bar-container">
-                                <div class="progress-bar-fill" id="backupProgressBar" style="width: 45%;"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline" id="btnCancelBackup" onclick="closeModal('modalManualBackup')">Đóng</button>
-                        <button type="submit" class="btn btn-primary" id="btnStartBackup">
-                            <i class="fa-solid fa-play"></i> Bắt đầu sao lưu
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 6: Phục hồi dữ liệu theo quy trình an toàn 3 bước -->
-    <div class="modal-backdrop" id="modalRestoreBackup">
-        <div class="modal-dialog modal-md">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3 class="modal-title"><i class="fa-solid fa-triangle-exclamation text-red"></i> Quy Trình Phục Hồi Dữ Liệu An Toàn</h3>
-                    <button class="modal-close" onclick="closeModal('modalRestoreBackup')">&times;</button>
-                </div>
-                <form id="restoreBackupForm" onsubmit="handleRestoreBackupSubmit(event)">
-                    <input type="hidden" id="restoreSnapshotId">
-                    <div class="modal-body">
-                        <div class="danger-warning-box">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
-                            <div>
-                                <strong>CẢNH BÁO TỐI QUAN TRỌNG:</strong>
-                                <p>Hành động phục hồi sẽ ghi đè trạng thái cơ sở dữ liệu về thời điểm chụp snapshot. Toàn bộ phiên đăng nhập của học sinh, giáo viên và giáo vụ sẽ bị ngắt kết nối để kiểm tra lại quyền.</p>
-                            </div>
-                        </div>
-
-                        <div class="snapshot-restore-info mt-12">
-                            <div><strong>Bản chụp:</strong> <span id="restoreSnapshotName" class="font-mono">snapshot_20261114.enc</span></div>
-                            <div><strong>Thời gian tạo:</strong> <span id="restoreSnapshotDate">14/11/2026 02:00</span></div>
-                            <div><strong>Mã Checksum SHA-256:</strong> <span id="restoreSnapshotSha" class="font-mono text-muted" style="word-break: break-all;">...</span></div>
-                        </div>
-
-                        <div class="form-group mt-16">
-                            <label for="restoreConfirmCode">
-                                Nhập chính xác chuỗi: <code class="text-danger font-bold">XAC-NHAN-PHUC-HOI</code> <span class="text-danger">*</span>
-                            </label>
-                            <input type="text" id="restoreConfirmCode" required placeholder="XAC-NHAN-PHUC-HOI" pattern="^XAC-NHAN-PHUC-HOI$" title="Vui lòng nhập đúng chuỗi xác nhận">
-                        </div>
-
-                        <div class="form-group mt-12">
-                            <label for="adminAuthPassword">Mật khẩu xác thực Quản trị viên <span class="text-danger">*</span></label>
-                            <input type="password" id="adminAuthPassword" required placeholder="Nhập mật khẩu admin hiện tại">
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline" onclick="closeModal('modalRestoreBackup')">Hủy bỏ</button>
-                        <button type="submit" class="btn btn-danger">
-                            <i class="fa-solid fa-rotate-left"></i> Xác nhận phục hồi hệ thống
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 7: Xem chi tiết Nhật ký (Audit Log Inspector) -->
-    <div class="modal-backdrop" id="modalLogDetail">
-        <div class="modal-dialog modal-md">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3 class="modal-title"><i class="fa-solid fa-fingerprint text-red"></i> Chi Tiết Bản Ghi Nhật Ký An Ninh</h3>
-                    <button class="modal-close" onclick="closeModal('modalLogDetail')">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <div class="log-detail-grid">
-                        <div><strong>Mã định danh Log:</strong> <span id="logDetailId" class="font-mono">LOG-2026-001</span></div>
-                        <div><strong>Dấu thời gian:</strong> <span id="logDetailTime">14/11/2026 08:15:20</span></div>
-                        <div><strong>Tác nhân thực hiện:</strong> <span id="logDetailActor">it.admin (IP: 192.168.1.100)</span></div>
-                        <div><strong>Loại hành vi:</strong> <span id="logDetailAction" class="badge badge-neutral">KHÓA_TÀI_KHOẢN</span></div>
-                        <div><strong>Tài khoản đích:</strong> <span id="logDetailTarget" class="font-bold">gv.huonglan</span></div>
-                        <div><strong>Hồ sơ liên đới:</strong> <span id="logDetailProfile">HS-GV-02 (Nguyễn Hương Lan)</span></div>
+                    <div style="background: #fef2f2; border: 1px solid #fee2e2; border-left: 4px solid #dc2626; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; color: #7f1d1d;">
+                        <strong>Quy trình phục hồi khẩn cấp:</strong> Phục hồi sẽ rollback cơ sở dữ liệu về thời điểm snapshot và hủy bỏ các phiên đăng nhập để kiểm tra lại quyền.
                     </div>
 
-                    <div class="mt-16">
-                        <strong>Nội dung & Dữ liệu kiểm tra quyền (Payload):</strong>
-                        <pre class="log-json-viewer" id="logDetailPayload">{}</pre>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Tên tệp Snapshot</th>
+                                    <th>Loại sao lưu</th>
+                                    <th>Dung lượng</th>
+                                    <th>Thời điểm tạo</th>
+                                    <th>Mã SHA-256</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <strong style="color: #991b1b;"><i class="fa-solid fa-file-shield"></i> snapshot_daily_20261114_0200.enc</strong>
+                                    </td>
+                                    <td><span class="badge-role badge-role-staff">Toàn diện</span></td>
+                                    <td>312.4 MB</td>
+                                    <td>14/11/2026 02:00</td>
+                                    <td><span class="code-tag">8f4e2b10a9c8...</span></td>
+                                    <td>
+                                        <button class="btn-action-sm btn-lock" title="Quy trình phục hồi dữ liệu">
+                                            <i class="fa-solid fa-rotate-left"></i> Phục hồi
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong style="color: #991b1b;"><i class="fa-solid fa-file-shield"></i> snapshot_daily_20261113_0200.enc</strong>
+                                    </td>
+                                    <td><span class="badge-role badge-role-staff">Toàn diện</span></td>
+                                    <td>310.8 MB</td>
+                                    <td>13/11/2026 02:00</td>
+                                    <td><span class="code-tag">7c12d4a90b8f...</span></td>
+                                    <td>
+                                        <button class="btn-action-sm btn-lock" title="Quy trình phục hồi dữ liệu">
+                                            <i class="fa-solid fa-rotate-left"></i> Phục hồi
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong style="color: #991b1b;"><i class="fa-solid fa-file-shield"></i> snapshot_academic_20261112.enc</strong>
+                                    </td>
+                                    <td><span class="badge-role badge-role-teacher">CSDL Học vụ</span></td>
+                                    <td>94.2 MB</td>
+                                    <td>12/11/2026 17:00</td>
+                                    <td><span class="code-tag">6a5b4c3d2e1f...</span></td>
+                                    <td>
+                                        <button class="btn-action-sm btn-lock" title="Quy trình phục hồi dữ liệu">
+                                            <i class="fa-solid fa-rotate-left"></i> Phục hồi
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" onclick="closeModal('modalLogDetail')">Đóng</button>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- Toast Notification Container -->
-    <div class="toast-container" id="toastContainer"></div>
+        <!-- ==================== FOOTER CARD ==================== -->
+        <footer class="admin-card-footer">
+            <span>Trung Tâm Ngoại Ngữ Song Ka Edu © 2026 - Phân hệ Quản trị viên</span>
+            <span>Hệ thống bảo đảm an toàn dữ liệu & Phân tách trách nhiệm (Separation of Duties)</span>
+        </footer>
 
-    <!-- Application JavaScript -->
-    <script src="admin.js"></script>
+    </main>
+
 </body>
 </html>

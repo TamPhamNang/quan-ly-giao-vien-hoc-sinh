@@ -31,7 +31,7 @@
 
         <h2 class="login-title">ĐĂNG NHẬP HỆ THỐNG</h2>
 
-        <form action="#" method="POST">
+        <form action="admin.html" method="GET">
             <!-- Chọn vai trò bằng Radio-->
             <div class="role-section">
                 <span class="role-label">Đăng nhập với vai trò:</span>
@@ -89,20 +89,5 @@
         </footer>
     </main>
 
-    <script>
-        // Điều hướng đăng nhập
-        const loginForm = document.querySelector('form');
-        if (loginForm) {
-            loginForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const selectedRole = document.querySelector('input[name="role"]:checked')?.value;
-                if (selectedRole === 'admin') {
-                    window.location.href = 'admin.html';
-                } else {
-                    alert('Giao diện cho vai trò này đang trong quá trình hoàn thiện. Vui lòng chọn vai trò "Quản trị viên" để truy cập bảng điều khiển!');
-                }
-            });
-        }
-    </script>
 </body>
 </html>
