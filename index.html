@@ -4,13 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng Nhập Hệ Thống - Song Ka Edu</title>
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <!-- Phần Header: Logo và Tên Trung Tâm -->
     <header class="header-brand">
-        <img src="assets\images\SKE-LOGO.png" alt="Song Ka Edu Logo">
+        <img src="assets/images/SKE-LOGO.png" alt="Song Ka Edu Logo">
         <div class="brand-text">
             <h1 class="brand-title">SONG KA <span>EDU</span></h1>
             <p class="brand-subtitle">TRUNG TÂM NGOẠI NGỮ SONG KA EDU</p>
@@ -83,5 +89,20 @@
         </footer>
     </main>
 
+    <script>
+        // Điều hướng đăng nhập
+        const loginForm = document.querySelector('form');
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const selectedRole = document.querySelector('input[name="role"]:checked')?.value;
+                if (selectedRole === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    alert('Giao diện cho vai trò này đang trong quá trình hoàn thiện. Vui lòng chọn vai trò "Quản trị viên" để truy cập bảng điều khiển!');
+                }
+            });
+        }
+    </script>
 </body>
 </html>
