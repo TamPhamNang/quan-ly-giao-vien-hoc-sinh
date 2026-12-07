@@ -1,0 +1,1 @@
+<a class="brand" href="/" aria-label="SongKEdu, trang chính"><span class="brand-mark"><?= $icon('graduation-cap') ?></span><span>SongK<span class="brand-edu">Edu</span></span></a>

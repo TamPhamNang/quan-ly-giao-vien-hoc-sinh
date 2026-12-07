@@ -1,0 +1,6 @@
+Options -Indexes
+DirectoryIndex trang-chu.php
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ trang-chu.php [QSA,L]
