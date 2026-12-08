@@ -1,0 +1,8 @@
+# Tệp sinh ra khi chạy: chỉ giữ .htaccess
+uploads/*
+!uploads/.htaccess
+backups/*
+!backups/.htaccess
+exports/*
+!exports/.htaccess
+*.docx
